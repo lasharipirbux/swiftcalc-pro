@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { CalculatorItem, CalculationHistoryItem } from '../types';
-import { getAllCalculators } from '../data/calculatorsData';
+import { categories } from '../data/calculatorsData';
+import { getRelatedCalculators } from '../data/internalLinks';
 import { getCalculatorSlug } from '../utils/slugs';
 import { formatCalculatorResult } from '../utils/formatResult';
 import { safeCalculate } from '../utils/safeCalculate';
@@ -16,6 +17,7 @@ interface CalculatorViewProps {
   onToggleFavorite: (calcId: string) => void;
   onSaveHistory: (item: Omit<CalculationHistoryItem, 'id' | 'timestamp'>) => void;
   onSelectCalculator?: (calc: CalculatorItem) => void;
+  onSelectCategory?: (catId: string) => void;
   currency?: CurrencyCode;
 }
 
@@ -27,6 +29,7 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
   onToggleFavorite,
   onSaveHistory,
   onSelectCalculator,
+  onSelectCategory,
   currency = 'USD',
 }) => {
   const getDefaults = () => {
@@ -115,13 +118,11 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
     [calculator, categoryName]
   );
 
-  // Get 6 related calculators from the same category
-  const relatedCalculators = useMemo(() => {
-    const all = getAllCalculators();
-    return all
-      .filter((c) => c.categoryId === calculator.categoryId && c.id !== calculator.id)
-      .slice(0, 6);
-  }, [calculator]);
+  // Get 6 closely related calculators from the same category
+  const relatedCalculators = useMemo(
+    () => getRelatedCalculators(calculator, categories),
+    [calculator]
+  );
 
   return (
     <div className="space-y-8">
@@ -504,14 +505,10 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
         {relatedCalculators.length > 0 && (
           <div className="mt-12 pt-8 border-t border-slate-100 dark:border-slate-800">
             <h2 className="text-sm font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-              <Layers className="w-4 h-4 text-emerald-600" />
-              <span>
-                {calculator.categoryId === 'datetime'
-                  ? 'Related Calculators'
-                  : `Related ${categoryName} Calculators`}
-              </span>
+              <Layers className="w-4 h-4 text-emerald-600" aria-hidden="true" />
+              <span>Related Calculators</span>
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
               {relatedCalculators.map((rel) => {
                 const relSlug = getCalculatorSlug(rel);
                 return (
@@ -528,20 +525,34 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                       }
                     }}
-                    className="p-3.5 bg-slate-50 dark:bg-slate-800/40 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/20 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 rounded-2xl cursor-pointer transition-all group flex items-center justify-between gap-3"
+                    className="p-3 sm:p-3.5 bg-slate-50 dark:bg-slate-800/40 hover:bg-purple-50/70 dark:hover:bg-purple-950/30 border border-slate-200 dark:border-slate-800 hover:border-purple-500 dark:hover:border-purple-400 rounded-xl cursor-pointer transition-all group flex items-center justify-between gap-2"
                   >
-                    <div className="min-w-0">
-                      <h3 className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 truncate">
-                        {rel.name}
-                      </h3>
-                      <p className="text-[10px] text-slate-500 dark:text-slate-400 line-clamp-1 mt-0.5">
-                        {rel.description}
-                      </p>
-                    </div>
-                    <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-emerald-600 shrink-0 transform group-hover:translate-x-0.5 transition-transform" />
+                    <span className="text-xs sm:text-sm font-semibold leading-snug text-slate-800 dark:text-slate-200 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+                      {rel.name}
+                    </span>
+                    <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-purple-600 dark:group-hover:text-purple-400 shrink-0 transform group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
                   </a>
                 );
               })}
+            </div>
+            <div className="mt-4 pt-2">
+              <a
+                href={`/category/${calculator.categoryId}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (onSelectCategory) {
+                    onSelectCategory(calculator.categoryId);
+                  } else {
+                    window.history.pushState({}, '', `/category/${calculator.categoryId}`);
+                    window.dispatchEvent(new PopStateEvent('popstate'));
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }
+                }}
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors"
+              >
+                <span>See all {categoryName} calculators</span>
+                <ChevronRight className="w-4 h-4" aria-hidden="true" />
+              </a>
             </div>
           </div>
         )}

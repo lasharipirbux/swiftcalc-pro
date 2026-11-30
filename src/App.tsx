@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo, useRef, lazy, Suspense } from 'react';
 import { categories, getAllCalculators } from './data/calculatorsData';
+import { HOME_POPULAR_CALCULATOR_IDS, getCategoryPopularCalculators } from './data/internalLinks';
 import { CalculatorItem, CalculationHistoryItem } from './types';
 import { Header } from './components/Header';
 import { BrandLogo } from './components/BrandLogo';
@@ -16,6 +17,7 @@ import {
   ArrowDown,
   ArrowUp,
   ArrowLeft,
+  ChevronRight,
   Star,
   Layers,
   Calculator as CalcIcon,
@@ -40,21 +42,6 @@ import {
 const CalculatorView = lazy(() =>
   import('./components/CalculatorView').then((m) => ({ default: m.CalculatorView }))
 );
-
-const POPULAR_CALCULATOR_IDS = [
-  'basic-calc',
-  'percentage-calc',
-  'health-bmi-calc',
-  'loan-calc',
-  'dt-age-calc',
-  'loan-emi-months',
-  'plot-area-converter',
-  'marla-to-sqft-price',
-  'dt-date-diff',
-  'edu-gpa-calc',
-  'constr-house-cost-pk',
-  'compound-interest',
-];
 
 export default function App() {
   const allCalculators = useMemo(() => getAllCalculators(), []);
@@ -227,9 +214,15 @@ export default function App() {
     return allCalculators.filter((c) => c.categoryId === selectedCategory);
   }, [allCalculators, selectedCategory]);
 
-  // 12 Popular Calculators
+  // 8 Popular Calculators for the active category
+  const categoryPopularCalculators = useMemo(() => {
+    if (!selectedCategory) return [];
+    return getCategoryPopularCalculators(selectedCategory, allCalculators);
+  }, [allCalculators, selectedCategory]);
+
+  // 12 Popular Calculators (mixed categories)
   const popularCalculators = useMemo(() => {
-    return POPULAR_CALCULATOR_IDS.map((id) => allCalculators.find((c) => c.id === id)).filter(
+    return HOME_POPULAR_CALCULATOR_IDS.map((id) => allCalculators.find((c) => c.id === id)).filter(
       (c): c is CalculatorItem => Boolean(c)
     );
   }, [allCalculators]);
@@ -345,6 +338,7 @@ export default function App() {
               onToggleFavorite={handleToggleFavorite}
               onSaveHistory={handleSaveHistory}
               onSelectCalculator={handleSelectCalculator}
+              onSelectCategory={handleSelectCategory}
               currency={currency}
             />
           </Suspense>
@@ -384,6 +378,38 @@ export default function App() {
                     </span>
                   </div>
                 </div>
+
+                {categoryPopularCalculators.length > 0 && (
+                  <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+                    <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                      Popular Calculators
+                    </h2>
+                    <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
+                      {categoryPopularCalculators.map((calc) => {
+                        const calcSlug = getCalculatorSlug(calc);
+                        return (
+                          <a
+                            key={calc.id}
+                            href={calcSlug}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              handleSelectCalculator(calc);
+                            }}
+                            className="p-3 sm:p-3.5 bg-slate-50 dark:bg-slate-800/40 hover:bg-purple-50/70 dark:hover:bg-purple-950/30 border border-slate-200 dark:border-slate-800 hover:border-purple-500 dark:hover:border-purple-400 rounded-xl cursor-pointer transition-all group flex items-center justify-between gap-2"
+                          >
+                            <span className="text-xs sm:text-sm font-semibold leading-snug text-slate-800 dark:text-slate-200 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+                              {calc.name}
+                            </span>
+                            <ChevronRight
+                              className="w-4 h-4 text-slate-400 group-hover:text-purple-600 dark:group-hover:text-purple-400 shrink-0 transform group-hover:translate-x-0.5 transition-transform"
+                              aria-hidden="true"
+                            />
+                          </a>
+                        );
+                      })}
+                    </div>
+                  </section>
+                )}
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
                   {categoryCalculators.map((calc) => {
@@ -614,52 +640,27 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
                 {popularCalculators.map((calc) => {
-                  const isFav = favorites.includes(calc.id);
+                  const calcSlug = getCalculatorSlug(calc);
                   return (
-                    <div
+                    <a
                       key={calc.id}
-                      onClick={() => handleSelectCalculator(calc)}
-                      className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 rounded-xl p-4 transition-all cursor-pointer group shadow-sm hover:shadow-md flex flex-col justify-between"
+                      href={calcSlug}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleSelectCalculator(calc);
+                      }}
+                      className="p-3 sm:p-3.5 bg-white dark:bg-slate-900 hover:bg-purple-50/70 dark:hover:bg-purple-950/30 border border-slate-200 dark:border-slate-800 hover:border-purple-500 dark:hover:border-purple-400 rounded-xl cursor-pointer transition-all group shadow-sm hover:shadow-md flex items-center justify-between gap-2"
                     >
-                      <div>
-                        <div className="flex items-start justify-between gap-2">
-                          <h3 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                            <a
-                              href={getCalculatorSlug(calc)}
-                              onClick={(e) => {
-                                e.preventDefault();
-                                e.stopPropagation();
-                                handleSelectCalculator(calc);
-                              }}
-                              className="hover:underline focus:outline-none"
-                            >
-                              {calc.name}
-                            </a>
-                          </h3>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleToggleFavorite(calc.id);
-                            }}
-                            aria-label={`Favorite ${calc.name}`}
-                            className="text-slate-300 dark:text-slate-700 hover:text-amber-500 transition-colors shrink-0"
-                          >
-                            <Star className={`w-3.5 h-3.5 ${isFav ? 'fill-amber-400 text-amber-400' : ''}`} />
-                          </button>
-                        </div>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1 mt-1">
-                          {calc.description}
-                        </p>
-                      </div>
-
-                      <div className="flex items-center justify-between pt-3 mt-3 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
-                        <span>{getCategoryName(calc.categoryId)}</span>
-                        <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 transition-transform" />
-                      </div>
-                    </div>
+                      <span className="text-xs sm:text-sm font-semibold leading-snug text-slate-800 dark:text-slate-200 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+                        {calc.name}
+                      </span>
+                      <ChevronRight
+                        className="w-4 h-4 text-slate-400 group-hover:text-purple-600 dark:group-hover:text-purple-400 shrink-0 transform group-hover:translate-x-0.5 transition-transform"
+                        aria-hidden="true"
+                      />
+                    </a>
                   );
                 })}
               </div>
