@@ -11,7 +11,7 @@ export interface EducationCalculatorSeoEntry {
 
 export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = {
   'edu-gpa-calc': {
-    seoTitle: `Free GPA Calculator (4.0 Scale) – Credit-Weighted Grades | ${SITE_NAME}`,
+    seoTitle: `GPA Calculator (4.0 Scale) | ${SITE_NAME}`,
     metaDescription:
       'Compute your semester GPA on a 4.0 scale using course grade points and credit weights with our free GPA Calculator (4.0 Scale).',
     howToUseSteps: [
@@ -40,7 +40,7 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-cgpa-calc': {
-    seoTitle: `Free CGPA Calculator (Multiple Semesters) – Cumulative GPA | ${SITE_NAME}`,
+    seoTitle: `CGPA Calculator (Multiple Semesters) | ${SITE_NAME}`,
     metaDescription:
       'Combine term GPAs and credit loads across semesters to track your cumulative standing with our free CGPA Calculator (Multiple Semesters).',
     howToUseSteps: [
@@ -69,7 +69,7 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-marks-percentage': {
-    seoTitle: `Free Percentage Calculator for Marks – Exam Score % | ${SITE_NAME}`,
+    seoTitle: `Marks Percentage Calculator (Exam %) | ${SITE_NAME}`,
     metaDescription:
       'Convert obtained test points and maximum possible marks into an exact percentage with our free Percentage Calculator for Marks.',
     howToUseSteps: [
@@ -98,7 +98,7 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-grade-calc': {
-    seoTitle: `Free Grade Calculator (Marks to Grade) – Letter Scale A+ to F | ${SITE_NAME}`,
+    seoTitle: `Marks to Grade Calculator (A+ to F) | ${SITE_NAME}`,
     metaDescription:
       'Turn raw test points into letter grades from A+ through F with percentage output using our free Grade Calculator (Marks to Grade).',
     howToUseSteps: [
@@ -127,7 +127,7 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-average-marks': {
-    seoTitle: `Free Average Marks Calculator – Mean Score & Sum | ${SITE_NAME}`,
+    seoTitle: `Average Marks Calculator – Mean Score | ${SITE_NAME}`,
     metaDescription:
       'Find the arithmetic mean, combined total, and paper count across multiple exam scores with our free Average Marks Calculator.',
     howToUseSteps: [
@@ -155,7 +155,7 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-attendance-calc': {
-    seoTitle: `Free Attendance Percentage & 75% Target Calculator | ${SITE_NAME}`,
+    seoTitle: `Attendance Percentage & 75% Calculator | ${SITE_NAME}`,
     metaDescription:
       'Check current class attendance percentage and how many consecutive lectures you need for 75% with our free Attendance Percentage & 75% Target Calculator.',
     howToUseSteps: [
@@ -184,7 +184,7 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-final-exam-marks': {
-    seoTitle: `Free Marks Needed in Final Exam Calculator – Target Grade | ${SITE_NAME}`,
+    seoTitle: `Final Exam Marks Needed Calculator | ${SITE_NAME}`,
     metaDescription:
       'Find the exact percentage you must score on your upcoming final exam to hit your goal using our free Marks Needed in Final Exam Calculator.',
     howToUseSteps: [
@@ -213,7 +213,7 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-study-planner': {
-    seoTitle: `Free Study Time Planner Calculator – Daily Exam Hours | ${SITE_NAME}`,
+    seoTitle: `Daily Study Time Planner Calculator | ${SITE_NAME}`,
     metaDescription:
       'Split syllabus chapters and reading hours into a realistic daily schedule before finals using our free Study Time Planner Calculator.',
     howToUseSteps: [
@@ -242,7 +242,7 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-sgpa-to-pct': {
-    seoTitle: `Free SGPA to Percentage Converter Calculator – 4.0 Scale | ${SITE_NAME}`,
+    seoTitle: `SGPA to Percentage Converter | ${SITE_NAME}`,
     metaDescription:
       'Translate your 4.0-scale semester SGPA into an equivalent percentage score instantly with our free SGPA to Percentage Converter Calculator.',
     howToUseSteps: [
@@ -270,7 +270,7 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-pct-to-gpa': {
-    seoTitle: `Free Percentage to GPA Converter Calculator – 100% to 4.0 | ${SITE_NAME}`,
+    seoTitle: `Percentage to GPA Converter (4.0) | ${SITE_NAME}`,
     metaDescription:
       'Convert percentage exam marks into an estimated 4.0-scale GPA figure using our free Percentage to GPA Converter Calculator.',
     howToUseSteps: [
@@ -298,7 +298,7 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-weighted-grade': {
-    seoTitle: `Free Final Grade Calculator (Weighted Categories) | ${SITE_NAME}`,
+    seoTitle: `Weighted Final Grade Calculator | ${SITE_NAME}`,
     metaDescription:
       'Calculate your overall course grade from homework, midterm, and final exam weights with our free Final Grade Calculator (Weighted Categories).',
     howToUseSteps: [
@@ -327,7 +327,7 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-reading-speed': {
-    seoTitle: `Free Reading Speed (WPM) Calculator – Words Per Minute | ${SITE_NAME}`,
+    seoTitle: `Reading Speed Calculator (WPM) | ${SITE_NAME}`,
     metaDescription:
       'Measure how many words per minute you read from word count and timer duration using our free Reading Speed (WPM) Calculator.',
     howToUseSteps: [
@@ -356,7 +356,7 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-quiz-score': {
-    seoTitle: `Free Quiz Score & Negative Marking Calculator – MCQ Net Marks | ${SITE_NAME}`,
+    seoTitle: `Quiz Score & Negative Marking Calculator | ${SITE_NAME}`,
     metaDescription:
       'Compute net MCQ test marks after negative marking deductions for wrong answers with our free Quiz Score & Negative Marking Calculator.',
     howToUseSteps: [
@@ -385,7 +385,7 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-pomodoro-planner': {
-    seoTitle: `Free Study Break (Pomodoro) Time Planner Calculator | ${SITE_NAME}`,
+    seoTitle: `Pomodoro Study Timer Planner | ${SITE_NAME}`,
     metaDescription:
       'Convert planned study hours into 25-minute focus blocks and 5-minute rest breaks using our free Study Break (Pomodoro) Time Planner Calculator.',
     howToUseSteps: [
@@ -413,7 +413,7 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-tuition-installment': {
-    seoTitle: `Free University Tuition Fee Installment Calculator (PKR) | ${SITE_NAME}`,
+    seoTitle: `University Tuition Installment (PKR) | ${SITE_NAME}`,
     metaDescription:
       'Divide your semester university tuition into equal rupee installment payments using our free University Tuition Fee Installment Calculator (PKR).',
     howToUseSteps: [
@@ -442,7 +442,7 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-reading-time-essay': {
-    seoTitle: `Free Essay & Thesis Reading Time Calculator – Speaking Minutes | ${SITE_NAME}`,
+    seoTitle: `Essay & Thesis Reading Time Calculator | ${SITE_NAME}`,
     metaDescription:
       'Estimate silent reading minutes and aloud speech delivery time from essay word count using our free Essay & Thesis Reading Time Calculator.',
     howToUseSteps: [
@@ -470,7 +470,7 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-score-std-dev': {
-    seoTitle: `Free Standard Deviation of Test Scores Calculator – Class Spread | ${SITE_NAME}`,
+    seoTitle: `Test Score Standard Deviation Calculator | ${SITE_NAME}`,
     metaDescription:
       'Measure score spread, variance, and class average across student exam results using our free Standard Deviation of Test Scores Calculator.',
     howToUseSteps: [
@@ -498,7 +498,7 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-scholarship-check': {
-    seoTitle: `Free Scholarship Eligibility GPA Checker Calculator – Merit Tiers | ${SITE_NAME}`,
+    seoTitle: `Scholarship Eligibility GPA Checker | ${SITE_NAME}`,
     metaDescription:
       'Check if your 4.0 CGPA qualifies for 25%, 50%, or 100% merit tuition waivers using our free Scholarship Eligibility GPA Checker Calculator.',
     howToUseSteps: [
@@ -526,7 +526,7 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-textbook-planner': {
-    seoTitle: `Free Textbook Reading Schedule Planner Calculator – Daily Pages | ${SITE_NAME}`,
+    seoTitle: `Textbook Reading Schedule Planner | ${SITE_NAME}`,
     metaDescription:
       'Calculate daily page targets to finish any assigned textbook before exam week with our free Textbook Reading Schedule Planner Calculator.',
     howToUseSteps: [
@@ -555,7 +555,7 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-assignment-contrib': {
-    seoTitle: `Free Assignment Score Contribution Calculator – Weighted Points | ${SITE_NAME}`,
+    seoTitle: `Assignment Score Contribution | ${SITE_NAME}`,
     metaDescription:
       'See how many final percentage points a single project or lab adds to your grade with our free Assignment Score Contribution Calculator.',
     howToUseSteps: [
@@ -584,7 +584,7 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-flashcard-intervals': {
-    seoTitle: `Free Flashcard Review Interval Planner Calculator – Spaced Days | ${SITE_NAME}`,
+    seoTitle: `Flashcard Spaced Repetition Planner | ${SITE_NAME}`,
     metaDescription:
       'Calculate optimal spaced-repetition review gaps in days based on recall streak using our free Flashcard Review Interval Planner Calculator.',
     howToUseSteps: [
@@ -612,7 +612,7 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-credit-cost': {
-    seoTitle: `Free College Credit Hours Cost Estimator (PKR) Calculator | ${SITE_NAME}`,
+    seoTitle: `College Credit Hour Cost Estimator (PKR) | ${SITE_NAME}`,
     metaDescription:
       'Estimate total rupee tuition from enrolled credit hours and per-credit fees with our free College Credit Hours Cost Estimator (PKR).',
     howToUseSteps: [
@@ -641,7 +641,7 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-grade-deficit': {
-    seoTitle: `Free Grade Point Deficit Calculator – Future GPA Target | ${SITE_NAME}`,
+    seoTitle: `Grade Point Deficit Calculator | ${SITE_NAME}`,
     metaDescription:
       'Find the exact GPA needed across remaining credit hours to raise your CGPA to your goal using our free Grade Point Deficit Calculator.',
     howToUseSteps: [
@@ -670,7 +670,7 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-class-percentile': {
-    seoTitle: `Free Class Rank Percentile Calculator – Cohort Standing | ${SITE_NAME}`,
+    seoTitle: `Class Rank Percentile Calculator | ${SITE_NAME}`,
     metaDescription:
       'Convert your numeric class position and cohort size into a percentile rank with our free Class Rank Percentile Calculator.',
     howToUseSteps: [
@@ -699,7 +699,7 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-gpa-difference': {
-    seoTitle: `Free Semester GPA Impact Calculator – Next Term CGPA Shift | ${SITE_NAME}`,
+    seoTitle: `Semester GPA Impact Calculator | ${SITE_NAME}`,
     metaDescription:
       'See exactly how much one upcoming semester will boost or lower your cumulative average using our free Semester GPA Impact Calculator.',
     howToUseSteps: [
@@ -728,7 +728,7 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-cgpa-semesters': {
-    seoTitle: `Free Multi-Semester CGPA Calculator – 4-Term Average | ${SITE_NAME}`,
+    seoTitle: `Multi-Semester CGPA Calculator | ${SITE_NAME}`,
     metaDescription:
       'Average your four semester GPAs quickly to check multi-term academic standing with our free Multi-Semester CGPA Calculator.',
     howToUseSteps: [
@@ -757,7 +757,7 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-final-exam-weight': {
-    seoTitle: `Free Final Exam Required Score Calculator – Course Goal | ${SITE_NAME}`,
+    seoTitle: `Final Exam Required Score Calculator | ${SITE_NAME}`,
     metaDescription:
       'Determine the minimum final exam percentage required based on final syllabus weight with our free Final Exam Required Score Calculator.',
     howToUseSteps: [
@@ -786,7 +786,7 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-flashcard-timer': {
-    seoTitle: `Free Flashcard Study Session Timer Calculator – Deck Pace | ${SITE_NAME}`,
+    seoTitle: `Flashcard Study Session Timer | ${SITE_NAME}`,
     metaDescription:
       'Estimate total minutes and hours needed to review a full flashcard deck at your recall pace with our free Flashcard Study Session Timer Calculator.',
     howToUseSteps: [
@@ -815,7 +815,7 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-grade-letter': {
-    seoTitle: `Free Grade Letter to Percentage Converter Calculator – A+ to C | ${SITE_NAME}`,
+    seoTitle: `Grade Letter to Percentage Converter | ${SITE_NAME}`,
     metaDescription:
       'Map letter grades A+, A, B, and C to standard academic midpoint percentages instantly using our free Grade Letter to Percentage Converter Calculator.',
     howToUseSteps: [

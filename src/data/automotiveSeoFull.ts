@@ -11,7 +11,7 @@ export interface AutomotiveCalculatorSeoEntry {
 
 export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> = {
   'auto-fuel-mileage': {
-    seoTitle: `Free Fuel Mileage Calculator (km/L) – Car Economy & L/100km | ${SITE_NAME}`,
+    seoTitle: `Fuel Mileage Calculator (km/L) | ${SITE_NAME}`,
     metaDescription:
       'Measure real car fuel economy in km/L and L/100km from kilometers driven and liters burned using our free Fuel Mileage Calculator (km/L).',
     howToUseSteps: [
@@ -40,7 +40,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-trip-fuel-cost': {
-    seoTitle: `Free Trip Fuel Cost Calculator – Liters & Petrol Bill (PKR) | ${SITE_NAME}`,
+    seoTitle: `Trip Fuel Cost Calculator (PKR) | ${SITE_NAME}`,
     metaDescription:
       'Estimate total liters of petrol and PKR fuel expense for any road journey using our free Trip Fuel Cost Calculator.',
     howToUseSteps: [
@@ -69,7 +69,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-cost-per-km': {
-    seoTitle: `Free Cost per Kilometer Calculator – Driving Expense (PKR/km) | ${SITE_NAME}`,
+    seoTitle: `Cost per Kilometer Calculator (PKR/km) | ${SITE_NAME}`,
     metaDescription:
       'Compute true driving expense per kilometer in PKR from total trip spend and kilometers driven with our free Cost per Kilometer Calculator.',
     howToUseSteps: [
@@ -98,7 +98,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-speed-dist-time': {
-    seoTitle: `Free Speed, Distance and Time Calculator – Road Trip (km & km/h) | ${SITE_NAME}`,
+    seoTitle: `Speed, Distance & Time Calculator | ${SITE_NAME}`,
     metaDescription:
       'Solve travel hours, average speed in km/h, or distance in km using our free Speed, Distance and Time Calculator.',
     howToUseSteps: [
@@ -127,7 +127,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-depreciation': {
-    seoTitle: `Free Vehicle Depreciation Calculator – Car Resale Value (PKR) | ${SITE_NAME}`,
+    seoTitle: `Vehicle Depreciation Calculator (PKR) | ${SITE_NAME}`,
     metaDescription:
       'Project car market resale value and total PKR depreciation loss over years of ownership using our free Vehicle Depreciation Calculator.',
     howToUseSteps: [
@@ -156,7 +156,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-tank-range': {
-    seoTitle: `Free Fuel Tank Range Calculator – Full Tank Kilometers | ${SITE_NAME}`,
+    seoTitle: `Fuel Tank Range Calculator (km) | ${SITE_NAME}`,
     metaDescription:
       'Calculate maximum kilometers you can drive on a full petrol tank from tank liters and km/L using our free Fuel Tank Range Calculator.',
     howToUseSteps: [
@@ -185,7 +185,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-cost-sharing': {
-    seoTitle: `Free Trip Cost Sharing Calculator – Split Fuel Expense (PKR) | ${SITE_NAME}`,
+    seoTitle: `Trip Cost Sharing Calculator (PKR) | ${SITE_NAME}`,
     metaDescription:
       'Split combined petrol, toll, and carpool road trip bills evenly per traveler in PKR using our free Trip Cost Sharing Calculator.',
     howToUseSteps: [
@@ -214,7 +214,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-oil-change': {
-    seoTitle: `Free Oil Change Reminder Calculator – Odometer Service km | ${SITE_NAME}`,
+    seoTitle: `Oil Change Reminder Calculator (km) | ${SITE_NAME}`,
     metaDescription:
       'Check how many kilometers remain before your next engine oil service or spot overdue km using our free Oil Change Reminder Calculator.',
     howToUseSteps: [
@@ -243,7 +243,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-token-tax': {
-    seoTitle: `Free Car Token Tax Calculator (Pakistan) – Annual CC Excise | ${SITE_NAME}`,
+    seoTitle: `Car Token Tax Calculator (Pakistan) | ${SITE_NAME}`,
     metaDescription:
       'Estimate yearly Pakistani provincial motor vehicle token tax in PKR from engine CC displacement using our free Car Token Tax Calculator (Pakistan).',
     howToUseSteps: [
@@ -271,7 +271,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-motorway-toll': {
-    seoTitle: `Free Toll Tax Trip Cost Calculator (Pakistan) – M1/M2/M5 PKR | ${SITE_NAME}`,
+    seoTitle: `Motorway Toll Tax Calculator (Pakistan) | ${SITE_NAME}`,
     metaDescription:
       'Estimate Pakistani motorway toll charges in PKR on M1, M2, M3, or M5 by km and vehicle type with our Toll Tax Trip Cost Calculator.',
     howToUseSteps: [
@@ -300,7 +300,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-fuel-budget': {
-    seoTitle: `Free Average Monthly Fuel Budget Calculator (PKR) – Commute Cost | ${SITE_NAME}`,
+    seoTitle: `Monthly Fuel Budget Calculator (PKR) | ${SITE_NAME}`,
     metaDescription:
       'Project monthly petrol liters and PKR commute bills from daily km and car mileage using our Average Monthly Fuel Budget Calculator.',
     howToUseSteps: [
@@ -329,7 +329,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-ev-charging': {
-    seoTitle: `Free Electric Vehicle (EV) Charging Cost Calculator (PKR) – kWh Bill | ${SITE_NAME}`,
+    seoTitle: `EV Charging Cost Calculator (PKR) | ${SITE_NAME}`,
     metaDescription:
       'Compute EV full battery charge cost in PKR from kWh size and DISCO tariff rate using our EV Charging Cost Calculator.',
     howToUseSteps: [
@@ -358,7 +358,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-finance-emi': {
-    seoTitle: `Free Car Loan / Auto Finance Monthly Payment Calculator – PKR EMI | ${SITE_NAME}`,
+    seoTitle: `Car Loan & Auto Finance Payment (PKR) | ${SITE_NAME}`,
     metaDescription:
       'Calculate monthly car loan installments and total PKR payout from principal, markup %, and tenure with our Auto Finance Payment Calculator.',
     howToUseSteps: [
@@ -387,7 +387,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-braking-distance': {
-    seoTitle: `Free Braking Distance and Stopping Time Calculator – Wet vs Dry | ${SITE_NAME}`,
+    seoTitle: `Braking Distance & Stopping Time | ${SITE_NAME}`,
     metaDescription:
       'Compute minimum skid-to-stop braking distance in meters from speed in km/h and road friction using our free Braking Distance and Stopping Time Calculator.',
     howToUseSteps: [
@@ -416,7 +416,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-cc-to-hp': {
-    seoTitle: `Free Engine Displacement (CC) to Horsepower Estimator Calculator | ${SITE_NAME}`,
+    seoTitle: `Engine CC to Horsepower Estimator | ${SITE_NAME}`,
     metaDescription:
       'Estimate engine horsepower from CC displacement and natural or turbo induction with our Engine Displacement to Horsepower Estimator.',
     howToUseSteps: [
@@ -445,7 +445,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-carbon-footprint': {
-    seoTitle: `Free Carbon Footprint (CO2 Emissions) Driving Calculator – Tonnes/Yr | ${SITE_NAME}`,
+    seoTitle: `Driving CO2 Carbon Footprint Calculator | ${SITE_NAME}`,
     metaDescription:
       'Calculate annual vehicle CO2 emissions in kg and tonnes from yearly km and km/L using our Carbon Footprint Driving Calculator.',
     howToUseSteps: [
@@ -474,7 +474,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-monthly-value-loss': {
-    seoTitle: `Free Car Resale Value Loss per Month Calculator – Depreciation PKR | ${SITE_NAME}`,
+    seoTitle: `Car Resale Value Loss per Month | ${SITE_NAME}`,
     metaDescription:
       'Find monthly vehicle resale depreciation in PKR from buy price, market value, and months owned with our Car Value Loss Calculator.',
     howToUseSteps: [
@@ -503,7 +503,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-road-trip-planner': {
-    seoTitle: `Free Road Trip Time & Fuel Stops Planner Calculator – Hours & Stops | ${SITE_NAME}`,
+    seoTitle: `Road Trip Time & Fuel Stops Planner | ${SITE_NAME}`,
     metaDescription:
       'Plan total driving hours and petrol refill stops across long intercity journeys using our free Road Trip Time & Fuel Stops Planner Calculator.',
     howToUseSteps: [
@@ -532,7 +532,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-oil-consumption': {
-    seoTitle: `Free Engine Oil Consumption Rate Calculator – km per Liter | ${SITE_NAME}`,
+    seoTitle: `Engine Oil Consumption Rate Calculator | ${SITE_NAME}`,
     metaDescription:
       'Track engine oil burn rate in km per liter from top-up liters and kilometers driven using our free Engine Oil Consumption Rate Calculator.',
     howToUseSteps: [
@@ -561,7 +561,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-insurance-cost': {
-    seoTitle: `Free Car Insurance Annual Premium Estimator (PKR) Calculator | ${SITE_NAME}`,
+    seoTitle: `Car Insurance Premium Estimator (PKR) | ${SITE_NAME}`,
     metaDescription:
       'Estimate yearly and monthly comprehensive car insurance premiums in PKR from car value and rate using our Car Insurance Cost Estimator.',
     howToUseSteps: [
@@ -590,7 +590,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-hp-to-kw': {
-    seoTitle: `Free Horsepower to Kilowatts (HP to kW) Converter Calculator | ${SITE_NAME}`,
+    seoTitle: `Horsepower to Kilowatts (HP to kW) | ${SITE_NAME}`,
     metaDescription:
       'Convert mechanical engine horsepower (HP) into metric kilowatts (kW) instantly using our free Horsepower to Kilowatts (HP to kW) Converter Calculator.',
     howToUseSteps: [
@@ -618,7 +618,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-average-speed': {
-    seoTitle: `Free Average Speed Over Speed Camera Distance Calculator – km/h | ${SITE_NAME}`,
+    seoTitle: `Average Speed Camera Calculator (km/h) | ${SITE_NAME}`,
     metaDescription:
       'Compute average speed in km/h between motorway cameras from distance in meters and seconds using our Average Speed Camera Calculator.',
     howToUseSteps: [
@@ -647,7 +647,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-battery-health': {
-    seoTitle: `Free Car Battery Health & Replacement Estimator Calculator – 12V | ${SITE_NAME}`,
+    seoTitle: `Car Battery Health & Age Estimator | ${SITE_NAME}`,
     metaDescription:
       'Check starter 12V car battery condition from age in months and resting voltage using our free Car Battery Health & Replacement Estimator Calculator.',
     howToUseSteps: [
@@ -676,7 +676,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-parking-fee': {
-    seoTitle: `Free Parking Fee Cost Calculator – Hourly Mall & Airport PKR | ${SITE_NAME}`,
+    seoTitle: `Parking Fee Cost Calculator (PKR) | ${SITE_NAME}`,
     metaDescription:
       'Calculate total parking charges in Pakistani Rupees from parked hours and hourly rate with our free Parking Fee Cost Calculator.',
     howToUseSteps: [
@@ -705,7 +705,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-rpm-speed': {
-    seoTitle: `Free Engine RPM and Speed Relationship Calculator – Gear km/h | ${SITE_NAME}`,
+    seoTitle: `Engine RPM to Speed Calculator (km/h) | ${SITE_NAME}`,
     metaDescription:
       'Estimate road speed in km/h from engine RPM and combined transmission/final-drive gear ratio using our free Engine RPM and Speed Relationship Calculator.',
     howToUseSteps: [
@@ -734,7 +734,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-loan-emi': {
-    seoTitle: `Free Car Financing Monthly EMI Calculator – Auto Loan PKR | ${SITE_NAME}`,
+    seoTitle: `Car Financing Monthly EMI (PKR) | ${SITE_NAME}`,
     metaDescription:
       'Compute monthly car financing EMI and total bank payout in PKR from principal, interest %, and tenure with our Car Loan EMI Calculator.',
     howToUseSteps: [
@@ -763,7 +763,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-hp-torque': {
-    seoTitle: `Free Horsepower to Torque Estimator Calculator – RPM & HP | ${SITE_NAME}`,
+    seoTitle: `Horsepower to Torque Calculator | ${SITE_NAME}`,
     metaDescription:
       'Calculate engine horsepower from torque and crankshaft RPM via the 5252 formula using our Horsepower to Torque Estimator.',
     howToUseSteps: [
@@ -792,7 +792,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-tire-profile': {
-    seoTitle: `Free Tire Sidewall Height & Diameter Calculator – Rim Size (in) | ${SITE_NAME}`,
+    seoTitle: `Tire Sidewall & Diameter Calculator | ${SITE_NAME}`,
     metaDescription:
       'Calculate tire sidewall mm and total wheel diameter in inches from width, aspect ratio, and rim size with our Tire Profile Calculator.',
     howToUseSteps: [
@@ -821,7 +821,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-speeding-fine': {
-    seoTitle: `Free Speeding Ticket Fine Estimator Calculator – Motorway PKR | ${SITE_NAME}`,
+    seoTitle: `Speeding Ticket Fine Estimator (PKR) | ${SITE_NAME}`,
     metaDescription:
       'Estimate Pakistani motorway or city speeding challan fines in PKR from road limit and actual km/h with our Speeding Fine Estimator.',
     howToUseSteps: [
@@ -850,7 +850,7 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-usa-loan': {
-    seoTitle: `Free Auto Loan Calculator (USA) – Car Payment & Tax | ${SITE_NAME}`,
+    seoTitle: `Auto Loan Calculator (USA) – Monthly Pay | ${SITE_NAME}`,
     metaDescription:
       'Estimate monthly US car payments including trade-in value, down payment, sales tax, and APR with our free Auto Loan Calculator (USA).',
     howToUseSteps: [

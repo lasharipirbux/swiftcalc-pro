@@ -11,7 +11,7 @@ export interface ConstructionCalculatorSeoEntry {
 
 export const constructionSeoFullMap: Record<string, ConstructionCalculatorSeoEntry> = {
   'constr-brick-calc': {
-    seoTitle: `Free Brick Calculator – Wall Brick Count & Wastage | ${SITE_NAME}`,
+    seoTitle: `Brick Calculator – Wall Brick Count | ${SITE_NAME}`,
     metaDescription:
       'Estimate total bricks needed for masonry walls from length, height, and breakage allowance using our free Brick Calculator.',
     howToUseSteps: [
@@ -40,7 +40,7 @@ export const constructionSeoFullMap: Record<string, ConstructionCalculatorSeoEnt
   },
 
   'constr-concrete-calc': {
-    seoTitle: `Free Concrete Calculator (Mix Ratio 1:2:4) – Cement, Sand & Crush | ${SITE_NAME}`,
+    seoTitle: `Concrete Calculator (1:2:4 Mix) | ${SITE_NAME}`,
     metaDescription:
       'Compute 50kg cement bags, sand, and crush aggregate for 1:2:4 concrete volume with our free Concrete Calculator (Mix Ratio 1:2:4).',
     howToUseSteps: [
@@ -69,7 +69,7 @@ export const constructionSeoFullMap: Record<string, ConstructionCalculatorSeoEnt
   },
 
   'constr-paint-calc': {
-    seoTitle: `Free Paint Calculator – Wall Liters & Coat Coverage | ${SITE_NAME}`,
+    seoTitle: `Paint Calculator – Wall Liters & Coats | ${SITE_NAME}`,
     metaDescription:
       'Calculate liters of interior or exterior paint needed across walls and multiple coats using our free Paint Calculator.',
     howToUseSteps: [
@@ -98,7 +98,7 @@ export const constructionSeoFullMap: Record<string, ConstructionCalculatorSeoEnt
   },
 
   'constr-tile-calc': {
-    seoTitle: `Free Tile and Flooring Calculator – Boxes & Wastage Count | ${SITE_NAME}`,
+    seoTitle: `Tile & Flooring Calculator – Box Count | ${SITE_NAME}`,
     metaDescription:
       'Find exact floor or wall tile quantities including cutting wastage from room area using our free Tile and Flooring Calculator.',
     howToUseSteps: [
@@ -127,7 +127,7 @@ export const constructionSeoFullMap: Record<string, ConstructionCalculatorSeoEnt
   },
 
   'constr-steel-weight': {
-    seoTitle: `Free Steel Bar Weight Calculator – Rebar kg Estimation | ${SITE_NAME}`,
+    seoTitle: `Steel Bar Weight Calculator (Rebar kg) | ${SITE_NAME}`,
     metaDescription:
       'Calculate steel reinforcement rebar weight in kilograms using d²/162 across bar lengths with our free Steel Bar Weight Calculator.',
     howToUseSteps: [
@@ -156,7 +156,7 @@ export const constructionSeoFullMap: Record<string, ConstructionCalculatorSeoEnt
   },
 
   'constr-slab-volume': {
-    seoTitle: `Free Slab Area and Volume Calculator – Concrete cu ft & cu yds | ${SITE_NAME}`,
+    seoTitle: `Slab Area & Concrete Volume Calculator | ${SITE_NAME}`,
     metaDescription:
       'Calculate RCC roof slab square footage and concrete volume in cubic feet and cubic yards with our free Slab Area and Volume Calculator.',
     howToUseSteps: [
@@ -185,7 +185,7 @@ export const constructionSeoFullMap: Record<string, ConstructionCalculatorSeoEnt
   },
 
   'constr-plaster-calc': {
-    seoTitle: `Free Plaster Calculator – Wall Mortar Cement & Sand | ${SITE_NAME}`,
+    seoTitle: `Plaster Calculator – Cement & Sand | ${SITE_NAME}`,
     metaDescription:
       'Estimate cement bags and screened sand cubic feet for interior or exterior wall plaster using our free Plaster Calculator.',
     howToUseSteps: [
@@ -214,7 +214,7 @@ export const constructionSeoFullMap: Record<string, ConstructionCalculatorSeoEnt
   },
 
   'constr-excavation-calc': {
-    seoTitle: `Free Excavation Volume Calculator – Earthwork cu ft & cu yds | ${SITE_NAME}`,
+    seoTitle: `Excavation Volume Calculator (Earthwork) | ${SITE_NAME}`,
     metaDescription:
       'Measure pit or basement earthwork excavation volume in cubic feet and cubic yards with our free Excavation Volume Calculator.',
     howToUseSteps: [
@@ -243,7 +243,7 @@ export const constructionSeoFullMap: Record<string, ConstructionCalculatorSeoEnt
   },
 
   'constr-marla-to-sqft': {
-    seoTitle: `Free Marla to Square Feet Converter Calculator – Plot Area | ${SITE_NAME}`,
+    seoTitle: `Marla to Square Feet Converter | ${SITE_NAME}`,
     metaDescription:
       'Convert Pakistani Marla and Kanal residential plot sizes into square feet and square yards using our free Marla to Square Feet Converter Calculator.',
     howToUseSteps: [
@@ -272,7 +272,7 @@ export const constructionSeoFullMap: Record<string, ConstructionCalculatorSeoEnt
   },
 
   'constr-sqft-to-marla': {
-    seoTitle: `Free Square Feet to Marla Converter Calculator – Plot Size | ${SITE_NAME}`,
+    seoTitle: `Square Feet to Marla Converter | ${SITE_NAME}`,
     metaDescription:
       'Convert square feet land area into exact Kanal and Marla plots instantly with our free Square Feet to Marla Converter Calculator.',
     howToUseSteps: [
@@ -301,7 +301,7 @@ export const constructionSeoFullMap: Record<string, ConstructionCalculatorSeoEnt
   },
 
   'constr-boundary-wall': {
-    seoTitle: `Free Boundary Wall Brick & Plaster Calculator – Perimeter Wall | ${SITE_NAME}`,
+    seoTitle: `Boundary Wall Brick & Plaster Calculator | ${SITE_NAME}`,
     metaDescription:
       'Calculate bricks and cement bags for 4.5-inch or 9-inch plot perimeter boundary walls using our free Boundary Wall Brick & Plaster Calculator.',
     howToUseSteps: [
@@ -330,7 +330,7 @@ export const constructionSeoFullMap: Record<string, ConstructionCalculatorSeoEnt
   },
 
   'constr-water-tank': {
-    seoTitle: `Free Water Tank Capacity Calculator – Liters & Gallons | ${SITE_NAME}`,
+    seoTitle: `Water Tank Capacity Calculator (Liters) | ${SITE_NAME}`,
     metaDescription:
       'Calculate underground or rooftop water tank storage in liters, imperial gallons, and cubic feet with our free Water Tank Capacity Calculator.',
     howToUseSteps: [
@@ -359,7 +359,7 @@ export const constructionSeoFullMap: Record<string, ConstructionCalculatorSeoEnt
   },
 
   'constr-septic-tank': {
-    seoTitle: `Free Septic Tank Size Calculator – Resident Capacity | ${SITE_NAME}`,
+    seoTitle: `Septic Tank Size Calculator | ${SITE_NAME}`,
     metaDescription:
       'Determine recommended residential septic tank volume in cubic feet and liters by household size with our free Septic Tank Size Calculator.',
     howToUseSteps: [
@@ -387,7 +387,7 @@ export const constructionSeoFullMap: Record<string, ConstructionCalculatorSeoEnt
   },
 
   'constr-roof-waterproofing': {
-    seoTitle: `Free Roof Bitumen Waterproofing Calculator – Coating & Primer | ${SITE_NAME}`,
+    seoTitle: `Roof Waterproofing Bitumen Calculator | ${SITE_NAME}`,
     metaDescription:
       'Estimate hot or cold bitumen kg and primer liters required to seal flat roofs with our free Roof Bitumen Waterproofing Calculator.',
     howToUseSteps: [
@@ -415,7 +415,7 @@ export const constructionSeoFullMap: Record<string, ConstructionCalculatorSeoEnt
   },
 
   'constr-skirting': {
-    seoTitle: `Free Marble & Tile Skirting Calculator – Running Feet | ${SITE_NAME}`,
+    seoTitle: `Marble & Tile Skirting Calculator | ${SITE_NAME}`,
     metaDescription:
       'Calculate linear running feet and total square footage for wall-base marble or tile skirting with our free Marble & Tile Skirting Calculator.',
     howToUseSteps: [
@@ -444,7 +444,7 @@ export const constructionSeoFullMap: Record<string, ConstructionCalculatorSeoEnt
   },
 
   'constr-door-window': {
-    seoTitle: `Free Door & Window Wood Frame Calculator – Timber CFT | ${SITE_NAME}`,
+    seoTitle: `Door & Window Wood Frame CFT Calculator | ${SITE_NAME}`,
     metaDescription:
       'Compute solid wood timber volume in cubic feet (CFT) for door and window chowkhats with our free Door & Window Wood Frame Calculator.',
     howToUseSteps: [
@@ -473,7 +473,7 @@ export const constructionSeoFullMap: Record<string, ConstructionCalculatorSeoEnt
   },
 
   'constr-column-steel': {
-    seoTitle: `Free Column Reinforcement Steel Calculator – RCC Rebar kg | ${SITE_NAME}`,
+    seoTitle: `Column Reinforcement Steel Calculator | ${SITE_NAME}`,
     metaDescription:
       'Estimate total RCC structural column rebar weight in kilograms from column count and height with our free Column Reinforcement Steel Calculator.',
     howToUseSteps: [
@@ -502,7 +502,7 @@ export const constructionSeoFullMap: Record<string, ConstructionCalculatorSeoEnt
   },
 
   'constr-foundation-earthwork': {
-    seoTitle: `Free Foundation Earthwork & Labor Cost Calculator – Trench Cost | ${SITE_NAME}`,
+    seoTitle: `Foundation Earthwork & Trench Cost | ${SITE_NAME}`,
     metaDescription:
       'Compute foundation trench cubic feet excavation volume and contractor labor cost in PKR with our free Foundation Earthwork & Labor Cost Calculator.',
     howToUseSteps: [
@@ -531,7 +531,7 @@ export const constructionSeoFullMap: Record<string, ConstructionCalculatorSeoEnt
   },
 
   'constr-sand-crush-ratio': {
-    seoTitle: `Free Sand & Crush Volume Ratio Calculator – Tractor Trolleys | ${SITE_NAME}`,
+    seoTitle: `Sand & Crush Volume Ratio Calculator | ${SITE_NAME}`,
     metaDescription:
       'Convert wet concrete volume into tractor trolley loads of river sand and crushed stone using our free Sand & Crush Volume Ratio Calculator.',
     howToUseSteps: [
@@ -560,7 +560,7 @@ export const constructionSeoFullMap: Record<string, ConstructionCalculatorSeoEnt
   },
 
   'constr-false-ceiling': {
-    seoTitle: `Free Gypsum False Ceiling Cost Calculator – Ceiling PKR Budget | ${SITE_NAME}`,
+    seoTitle: `Gypsum False Ceiling Cost Calculator | ${SITE_NAME}`,
     metaDescription:
       'Estimate POP or gypsum false ceiling installation cost from ceiling square footage and market rate with our free Gypsum False Ceiling Cost Calculator.',
     howToUseSteps: [
@@ -589,7 +589,7 @@ export const constructionSeoFullMap: Record<string, ConstructionCalculatorSeoEnt
   },
 
   'constr-house-cost-pk': {
-    seoTitle: `Free House Construction Cost Estimator Calculator (Pakistan) | ${SITE_NAME}`,
+    seoTitle: `House Construction Cost Estimator (PKR) | ${SITE_NAME}`,
     metaDescription:
       'Budget residential grey structure or turnkey finished house cost in Pakistan (PKR) using our free House Construction Cost Estimator Calculator.',
     howToUseSteps: [
@@ -618,7 +618,7 @@ export const constructionSeoFullMap: Record<string, ConstructionCalculatorSeoEnt
   },
 
   'constr-roof-slab-steel': {
-    seoTitle: `Free Roof Slab Steel Rebar Calculator – Slab Tonnage | ${SITE_NAME}`,
+    seoTitle: `Roof Slab Steel Rebar Calculator | ${SITE_NAME}`,
     metaDescription:
       'Estimate deformed steel rebar kilograms required for an RCC roof slab from square footage using our free Roof Slab Steel Rebar Calculator.',
     howToUseSteps: [
@@ -646,7 +646,7 @@ export const constructionSeoFullMap: Record<string, ConstructionCalculatorSeoEnt
   },
 
   'constr-terrazzo-flooring': {
-    seoTitle: `Free Terrazzo & Mosaic Flooring Calculator – Cement & Chips | ${SITE_NAME}`,
+    seoTitle: `Terrazzo & Mosaic Flooring Calculator | ${SITE_NAME}`,
     metaDescription:
       'Calculate white cement bags and marble chips kg for durable mosaic or terrazzo floors using our free Terrazzo & Mosaic Flooring Calculator.',
     howToUseSteps: [
@@ -674,7 +674,7 @@ export const constructionSeoFullMap: Record<string, ConstructionCalculatorSeoEnt
   },
 
   'constr-compound-pillar': {
-    seoTitle: `Free Compound Wall Pillar Calculator – Brick Pier Count | ${SITE_NAME}`,
+    seoTitle: `Compound Wall Pillar Brick Calculator | ${SITE_NAME}`,
     metaDescription:
       'Count bricks needed for 9×9 inch compound and boundary wall pillars using our free Compound Wall Pillar Calculator.',
     howToUseSteps: [
@@ -703,7 +703,7 @@ export const constructionSeoFullMap: Record<string, ConstructionCalculatorSeoEnt
   },
 
   'constr-retaining-wall': {
-    seoTitle: `Free Retaining Wall Concrete Volume Calculator – cu ft & cu yds | ${SITE_NAME}`,
+    seoTitle: `Retaining Wall Concrete Calculator | ${SITE_NAME}`,
     metaDescription:
       'Estimate concrete volume in cubic feet and cubic yards for tapered earth-retaining walls with our free Retaining Wall Concrete Volume Calculator.',
     howToUseSteps: [
@@ -732,7 +732,7 @@ export const constructionSeoFullMap: Record<string, ConstructionCalculatorSeoEnt
   },
 
   'const-drywall': {
-    seoTitle: `Free Drywall / Gypsum Board Sheet Calculator – 4×8 Sheets | ${SITE_NAME}`,
+    seoTitle: `Drywall & Gypsum Sheet Calculator | ${SITE_NAME}`,
     metaDescription:
       'Determine 4×8 ft gypsum board sheets including 10% cutting waste from wall and ceiling area with our free Drywall / Gypsum Board Sheet Calculator.',
     howToUseSteps: [
@@ -760,7 +760,7 @@ export const constructionSeoFullMap: Record<string, ConstructionCalculatorSeoEnt
   },
 
   'const-roof-pitch': {
-    seoTitle: `Free Roof Pitch & Rise Calculator – Slope Angle & Height | ${SITE_NAME}`,
+    seoTitle: `Roof Pitch & Slope Angle Calculator | ${SITE_NAME}`,
     metaDescription:
       'Find gable roof peak rise in feet and slope angle in degrees from building span and pitch with our free Roof Pitch & Rise Calculator.',
     howToUseSteps: [
@@ -789,7 +789,7 @@ export const constructionSeoFullMap: Record<string, ConstructionCalculatorSeoEnt
   },
 
   'const-stair': {
-    seoTitle: `Free Stair Rise and Run Calculator – Risers, Treads & Length | ${SITE_NAME}`,
+    seoTitle: `Stair Rise & Run Calculator | ${SITE_NAME}`,
     metaDescription:
       'Calculate uniform stair riser height, tread count, and total staircase horizontal run using our free Stair Rise and Run Calculator.',
     howToUseSteps: [

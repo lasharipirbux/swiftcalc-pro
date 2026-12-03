@@ -30,7 +30,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     const applyHeadMetadata = (
       title: string,
       desc: string,
-      canonical: string,
+      canonical: string | null,
       robots: string,
       graphNodes: Record<string, any>[]
     ) => {
@@ -53,18 +53,26 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
       upsertMeta('property', 'og:site_name', SITE_NAME);
       upsertMeta('property', 'og:title', title);
       upsertMeta('property', 'og:description', desc);
-      upsertMeta('property', 'og:url', canonical);
+      if (canonical) {
+        upsertMeta('property', 'og:url', canonical);
+      } else {
+        document.querySelector('meta[property="og:url"]')?.remove();
+      }
       upsertMeta('name', 'twitter:card', 'summary_large_image');
       upsertMeta('name', 'twitter:title', title);
       upsertMeta('name', 'twitter:description', desc);
 
       let canonicalLink = document.querySelector('link[rel="canonical"]');
-      if (!canonicalLink) {
-        canonicalLink = document.createElement('link');
-        canonicalLink.setAttribute('rel', 'canonical');
-        document.head.appendChild(canonicalLink);
+      if (canonical) {
+        if (!canonicalLink) {
+          canonicalLink = document.createElement('link');
+          canonicalLink.setAttribute('rel', 'canonical');
+          document.head.appendChild(canonicalLink);
+        }
+        canonicalLink.setAttribute('href', canonical);
+      } else if (canonicalLink) {
+        canonicalLink.remove();
       }
-      canonicalLink.setAttribute('href', canonical);
 
       let schemaTag = document.getElementById('calcnaseeb-json-ld');
       if (graphNodes.length > 0) {
@@ -180,7 +188,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
 
     let title = `${SITE_NAME} — ${totalCalculators} Free Online Calculators & Converters`;
     let desc = `Use ${totalCalculators} free online calculators for math, finance, health, construction, real estate, and unit conversions. Instant, accurate results with ${SITE_NAME}.`;
-    let canonical = `${baseUrl}/`;
+    let canonical: string | null = `${baseUrl}/`;
     let robots = 'index, follow';
 
     const graphNodes: Record<string, any>[] = [];
@@ -279,7 +287,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     } else if (isNotFound) {
       title = `Page Not Found | ${SITE_NAME}`;
       desc = `The requested calculator or page could not be found. Browse ${totalCalculators} free online calculators on ${SITE_NAME}.`;
-      canonical = `${baseUrl}${currentPath}`;
+      canonical = null;
       robots = 'noindex, follow';
     } else {
       // Homepage
