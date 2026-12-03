@@ -1,6 +1,6 @@
 import { CalculatorItem } from '../types';
 
-export const getCalculatorBaseSlug = (calc: CalculatorItem): string => {
+const getCalculatorBaseSlug = (calc: CalculatorItem): string => {
   return calc.name
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')

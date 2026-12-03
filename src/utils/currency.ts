@@ -1,6 +1,6 @@
 export type CurrencyCode = 'USD' | 'PKR' | 'USDT' | 'EUR' | 'GBP' | 'INR' | 'AED' | 'SAR';
 
-export interface CurrencyConfig {
+interface CurrencyConfig {
   code: CurrencyCode;
   symbol: string;
   symbolPrefix: boolean; // true for $, £, €, ₹ (no space before digits); false for PKR, USDT, AED, SAR (space before digits)
@@ -17,7 +17,7 @@ export const CURRENCIES: CurrencyConfig[] = [
   { code: 'SAR', symbol: 'SAR', symbolPrefix: false },
 ];
 
-export const CURRENCY_MAP: Record<CurrencyCode, CurrencyConfig> = {
+const CURRENCY_MAP: Record<CurrencyCode, CurrencyConfig> = {
   USD: CURRENCIES[0],
   PKR: CURRENCIES[1],
   USDT: CURRENCIES[2],
@@ -28,11 +28,11 @@ export const CURRENCY_MAP: Record<CurrencyCode, CurrencyConfig> = {
   SAR: CURRENCIES[7],
 };
 
-export const CURRENCY_STORAGE_KEY = 'calcnaseeb_currency';
-export const CURRENCY_EXPLICIT_KEY = 'calcnaseeb_currency_user_selected';
+const CURRENCY_STORAGE_KEY = 'calcnaseeb_currency';
+const CURRENCY_EXPLICIT_KEY = 'calcnaseeb_currency_user_selected';
 
 // Calculators whose rules, tax slabs, fine tiers, note denominations, or land/weight units are Pakistan-specific
-export const PAKISTAN_SPECIFIC_CALCULATOR_IDS = new Set<string>([
+const PAKISTAN_SPECIFIC_CALCULATOR_IDS = new Set<string>([
   'finance-fbr-tax',
   'finance-gold-val',
   'finance-cash-counter',
@@ -54,7 +54,7 @@ export function isPakistanSpecificCalculator(calculatorId: string): boolean {
   return PAKISTAN_SPECIFIC_CALCULATOR_IDS.has(calculatorId);
 }
 
-export function isValidCurrency(value: unknown): value is CurrencyCode {
+function isValidCurrency(value: unknown): value is CurrencyCode {
   return typeof value === 'string' && value in CURRENCY_MAP;
 }
 

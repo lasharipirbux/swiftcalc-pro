@@ -16,19 +16,13 @@ import { internetSeoFullMap } from '../data/internetSeoFull';
 import { formatCalculatorResult } from './formatResult';
 import { safeCalculate } from './safeCalculate';
 
-export interface SeoContent {
+interface StructuredCalculatorSeo {
   intro: string;
-  howItWorks: string;
-  workedExample: string;
-  whoUses: string;
-  faqs: { q: string; a: string }[];
-  medicalDisclaimer?: string;
-}
-
-export interface StructuredCalculatorSeo extends SeoContent {
   howToUseSteps: string[];
   formulaExplanation: string;
   practicalExample: string;
+  faqs: { q: string; a: string }[];
+  medicalDisclaimer?: string;
 }
 
 /**
@@ -201,13 +195,10 @@ export function getCalculatorSeoContent(
     const dt = datetimeSeoFullMap[calculator.id];
     return {
       intro: dt.introDescription,
-      howItWorks: dt.formulaExplanation,
-      workedExample: dt.practicalExample,
       howToUseSteps: dt.howToUseSteps,
       formulaExplanation: dt.formulaExplanation,
       practicalExample: dt.practicalExample,
       faqs: dt.faqs,
-      whoUses: '',
     };
   }
 
@@ -215,13 +206,10 @@ export function getCalculatorSeoContent(
     const m = mathSeoFullMap[calculator.id];
     return {
       intro: m.introDescription,
-      howItWorks: m.formulaExplanation,
-      workedExample: m.practicalExample,
       howToUseSteps: m.howToUseSteps,
       formulaExplanation: m.formulaExplanation,
       practicalExample: m.practicalExample,
       faqs: m.faqs,
-      whoUses: '',
     };
   }
 
@@ -229,13 +217,10 @@ export function getCalculatorSeoContent(
     const fin = financeSeoFullMap[calculator.id];
     return {
       intro: fin.introDescription,
-      howItWorks: fin.formulaExplanation,
-      workedExample: fin.practicalExample,
       howToUseSteps: fin.howToUseSteps,
       formulaExplanation: fin.formulaExplanation,
       practicalExample: fin.practicalExample,
       faqs: fin.faqs,
-      whoUses: '',
     };
   }
 
@@ -243,13 +228,10 @@ export function getCalculatorSeoContent(
     const biz = businessSeoFullMap[calculator.id];
     return {
       intro: biz.introDescription,
-      howItWorks: biz.formulaExplanation,
-      workedExample: biz.practicalExample,
       howToUseSteps: biz.howToUseSteps,
       formulaExplanation: biz.formulaExplanation,
       practicalExample: biz.practicalExample,
       faqs: biz.faqs,
-      whoUses: '',
     };
   }
 
@@ -257,13 +239,10 @@ export function getCalculatorSeoContent(
     const con = constructionSeoFullMap[calculator.id];
     return {
       intro: '',
-      howItWorks: con.formulaExplanation,
-      workedExample: con.practicalExample,
       howToUseSteps: con.howToUseSteps,
       formulaExplanation: con.formulaExplanation,
       practicalExample: con.practicalExample,
       faqs: con.faqs,
-      whoUses: '',
     };
   }
 
@@ -271,13 +250,10 @@ export function getCalculatorSeoContent(
     const h = healthSeoFullMap[calculator.id];
     return {
       intro: h.introDescription,
-      howItWorks: h.formulaExplanation,
-      workedExample: h.practicalExample,
       howToUseSteps: h.howToUseSteps,
       formulaExplanation: h.formulaExplanation,
       practicalExample: h.practicalExample,
       faqs: h.faqs,
-      whoUses: '',
       medicalDisclaimer: h.medicalDisclaimer,
     };
   }
@@ -286,13 +262,10 @@ export function getCalculatorSeoContent(
     const el = electricalSeoFullMap[calculator.id];
     return {
       intro: el.introDescription,
-      howItWorks: el.formulaExplanation,
-      workedExample: el.practicalExample,
       howToUseSteps: el.howToUseSteps,
       formulaExplanation: el.formulaExplanation,
       practicalExample: el.practicalExample,
       faqs: el.faqs,
-      whoUses: '',
       medicalDisclaimer: el.safetyNote,
     };
   }
@@ -301,13 +274,10 @@ export function getCalculatorSeoContent(
     const ed = educationSeoFullMap[calculator.id];
     return {
       intro: '',
-      howItWorks: ed.formulaExplanation,
-      workedExample: ed.practicalExample,
       howToUseSteps: ed.howToUseSteps,
       formulaExplanation: ed.formulaExplanation,
       practicalExample: ed.practicalExample,
       faqs: ed.faqs,
-      whoUses: '',
     };
   }
 
@@ -315,13 +285,10 @@ export function getCalculatorSeoContent(
     const eng = engineeringSeoFullMap[calculator.id];
     return {
       intro: eng.introDescription,
-      howItWorks: eng.formulaExplanation,
-      workedExample: eng.practicalExample,
       howToUseSteps: eng.howToUseSteps,
       formulaExplanation: eng.formulaExplanation,
       practicalExample: eng.practicalExample,
       faqs: eng.faqs,
-      whoUses: '',
     };
   }
 
@@ -329,13 +296,10 @@ export function getCalculatorSeoContent(
     const re = realestateSeoFullMap[calculator.id];
     return {
       intro: re.introDescription,
-      howItWorks: re.formulaExplanation,
-      workedExample: re.practicalExample,
       howToUseSteps: re.howToUseSteps,
       formulaExplanation: re.formulaExplanation,
       practicalExample: re.practicalExample,
       faqs: re.faqs,
-      whoUses: '',
     };
   }
 
@@ -343,13 +307,10 @@ export function getCalculatorSeoContent(
     const au = automotiveSeoFullMap[calculator.id];
     return {
       intro: '',
-      howItWorks: au.formulaExplanation,
-      workedExample: au.practicalExample,
       howToUseSteps: au.howToUseSteps,
       formulaExplanation: au.formulaExplanation,
       practicalExample: au.practicalExample,
       faqs: au.faqs,
-      whoUses: '',
     };
   }
 
@@ -357,13 +318,10 @@ export function getCalculatorSeoContent(
     const ck = cookingSeoFullMap[calculator.id];
     return {
       intro: ck.introDescription,
-      howItWorks: ck.formulaExplanation,
-      workedExample: ck.practicalExample,
       howToUseSteps: ck.howToUseSteps,
       formulaExplanation: ck.formulaExplanation,
       practicalExample: ck.practicalExample,
       faqs: ck.faqs,
-      whoUses: '',
     };
   }
 
@@ -371,13 +329,10 @@ export function getCalculatorSeoContent(
     const st = statisticsSeoFullMap[calculator.id];
     return {
       intro: st.introDescription,
-      howItWorks: st.formulaExplanation,
-      workedExample: st.practicalExample,
       howToUseSteps: st.howToUseSteps,
       formulaExplanation: st.formulaExplanation,
       practicalExample: st.practicalExample,
       faqs: st.faqs,
-      whoUses: '',
     };
   }
 
@@ -385,13 +340,10 @@ export function getCalculatorSeoContent(
     const it = internetSeoFullMap[calculator.id];
     return {
       intro: it.introDescription,
-      howItWorks: it.formulaExplanation,
-      workedExample: it.practicalExample,
       howToUseSteps: it.howToUseSteps,
       formulaExplanation: it.formulaExplanation,
       practicalExample: it.practicalExample,
       faqs: it.faqs,
-      whoUses: '',
     };
   }
 
@@ -445,12 +397,9 @@ export function getCalculatorSeoContent(
 
   return {
     intro,
-    howItWorks: formulaExplanation,
-    workedExample: practicalExample,
     howToUseSteps,
     formulaExplanation,
     practicalExample,
     faqs,
-    whoUses: `Ideal for students, professionals, and everyday ${categoryName.toLowerCase()} planning.`,
   };
 }

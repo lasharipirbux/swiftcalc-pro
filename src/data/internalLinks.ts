@@ -15,7 +15,7 @@ export const HOME_POPULAR_CALCULATOR_IDS: string[] = [
   'tech-download-time',
 ];
 
-export const CATEGORY_POPULAR_CALCULATOR_IDS: Record<string, string[]> = {
+const CATEGORY_POPULAR_CALCULATOR_IDS: Record<string, string[]> = {
   math: [
     'basic-calc',
     'scientific-calc',
