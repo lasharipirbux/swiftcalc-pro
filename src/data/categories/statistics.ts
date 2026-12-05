@@ -147,6 +147,7 @@ export const statisticsCategory: Category = {
           const arr = String(vals.data).split(',').map(n => parseFloat(n.trim())).filter(n => !isNaN(n));
           const p = Number(vals.p);
           if (!arr.length) return { result: 'Enter valid numbers' };
+          if (p < 0 || p > 100) return { result: 'Percentile must be between 0 and 100' };
           const sorted = [...arr].sort((a, b) => a - b);
           const index = (p / 100) * (sorted.length - 1);
           const lower = Math.floor(index);
@@ -214,13 +215,18 @@ export const statisticsCategory: Category = {
           { id: 'r', label: 'Items Chosen (r)', type: 'number', defaultValue: 3 }
         ],
         calculate: (vals) => {
-          const n = Number(vals.n);
-          const r = Number(vals.r);
+          const n = Math.round(Number(vals.n));
+          const r = Math.round(Number(vals.r));
           if (r > n || n < 0 || r < 0) return { result: 'Invalid inputs (require 0 <= r <= n)' };
-          const fact = (num: number): number => (num <= 1 ? 1 : num * fact(num - 1));
-          const nCr = fact(n) / (fact(r) * fact(n - r));
+          if (n > 1000) return { result: 'Enter n ≤ 1,000 to avoid overflow' };
+          const k = Math.min(r, n - r);
+          let nCr = 1;
+          for (let i = 1; i <= k; i++) {
+            nCr = (nCr * (n - k + i)) / i;
+          }
+          if (!Number.isFinite(nCr)) return { result: 'Result too large to display' };
           return {
-            result: `nCr = ${nCr.toLocaleString()}`,
+            result: `nCr = ${Math.round(nCr).toLocaleString()}`,
             secondaryResult: `${n} choose ${r} combinations`,
             formula: 'nCr = n! / (r! (n - r)!)'
           };
@@ -236,13 +242,17 @@ export const statisticsCategory: Category = {
           { id: 'r', label: 'Items Arranged (r)', type: 'number', defaultValue: 3 }
         ],
         calculate: (vals) => {
-          const n = Number(vals.n);
-          const r = Number(vals.r);
+          const n = Math.round(Number(vals.n));
+          const r = Math.round(Number(vals.r));
           if (r > n || n < 0 || r < 0) return { result: 'Invalid inputs (require 0 <= r <= n)' };
-          const fact = (num: number): number => (num <= 1 ? 1 : num * fact(num - 1));
-          const nPr = fact(n) / fact(n - r);
+          if (n > 1000) return { result: 'Enter n ≤ 1,000 to avoid overflow' };
+          let nPr = 1;
+          for (let i = 0; i < r; i++) {
+            nPr *= n - i;
+          }
+          if (!Number.isFinite(nPr)) return { result: 'Result too large to display' };
           return {
-            result: `nPr = ${nPr.toLocaleString()}`,
+            result: `nPr = ${Math.round(nPr).toLocaleString()}`,
             secondaryResult: `${n} permute ${r} arrangements`,
             formula: 'nPr = n! / (n - r)!'
           };
@@ -289,7 +299,7 @@ export const statisticsCategory: Category = {
         calculate: (vals) => {
           const N = Number(vals.pop);
           const e = Number(vals.margin) / 100;
-          if (e <= 0) return { result: 'Margin of error must be > 0' };
+          if (N <= 0 || e <= 0) return { result: 'Population size and margin of error must be > 0' };
           const z = 1.96; // 95% confidence
           const p = 0.5;
           const ss = (Math.pow(z, 2) * p * (1 - p) * N) / (Math.pow(e, 2) * (N - 1) + Math.pow(z, 2) * p * (1 - p));
@@ -369,7 +379,9 @@ export const statisticsCategory: Category = {
         calculate: (vals) => {
           const vArr = String(vals.vals).split(',').map(n => parseFloat(n.trim()));
           const pArr = String(vals.probs).split(',').map(n => parseFloat(n.trim()));
-          if (vArr.length !== pArr.length || !vArr.length) return { result: 'Values and probabilities count must match' };
+          if (vArr.length !== pArr.length || !vArr.length || vArr.some(isNaN) || pArr.some(isNaN)) {
+            return { result: 'Enter matching lists of valid numbers' };
+          }
           let ev = 0;
           for (let i = 0; i < vArr.length; i++) {
             ev += vArr[i] * pArr[i];
@@ -458,7 +470,9 @@ export const statisticsCategory: Category = {
         calculate: (vals) => {
           const x = String(vals.xVals).split(',').map(n => parseFloat(n.trim()));
           const y = String(vals.yVals).split(',').map(n => parseFloat(n.trim()));
-          if (x.length !== y.length || x.length < 2) return { result: 'X and Y lengths must match' };
+          if (x.length !== y.length || x.length < 2 || x.some(isNaN) || y.some(isNaN)) {
+            return { result: 'X and Y must contain equal valid number lists (length ≥ 2)' };
+          }
           const n = x.length;
           const sumX = x.reduce((a, b) => a + b, 0);
           const sumY = y.reduce((a, b) => a + b, 0);
@@ -585,7 +599,9 @@ export const statisticsCategory: Category = {
         calculate: (vals) => {
           const x = String(vals.x).split(',').map(n => parseFloat(n.trim()));
           const y = String(vals.y).split(',').map(n => parseFloat(n.trim()));
-          if (x.length !== y.length || x.length < 2) return { result: 'Ranks must have equal length >= 2' };
+          if (x.length !== y.length || x.length < 2 || x.some(isNaN) || y.some(isNaN)) {
+            return { result: 'Ranks must have equal valid length >= 2' };
+          }
           const n = x.length;
           let sumD2 = 0;
           for (let i = 0; i < n; i++) {
@@ -612,8 +628,12 @@ export const statisticsCategory: Category = {
           const lam = Number(vals.lambda);
           const k = Math.round(Number(vals.k));
           if (lam <= 0 || k < 0) return { result: 'Lambda > 0 and k >= 0 required' };
-          const fact = (num: number): number => (num <= 1 ? 1 : num * fact(num - 1));
-          const prob = (Math.pow(lam, k) * Math.exp(-lam)) / fact(k);
+          if (k > 10000) return { result: 'Enter occurrences k ≤ 10,000' };
+          let prob = Math.exp(-lam);
+          for (let i = 1; i <= k; i++) {
+            prob *= lam / i;
+          }
+          if (!Number.isFinite(prob)) return { result: 'Result out of range' };
           return {
             result: `P(X = ${k}) = ${(prob * 100).toFixed(3)}%`,
             secondaryResult: `Probability decimal: ${prob.toFixed(5)}`,
@@ -633,7 +653,7 @@ export const statisticsCategory: Category = {
         calculate: (vals) => {
           const n = Number(vals.n);
           const p = Number(vals.p);
-          if (p < 0 || p > 1) return { result: 'Probability p must be between 0 and 1' };
+          if (n < 0 || p < 0 || p > 1) return { result: 'Trials n ≥ 0 and probability 0 ≤ p ≤ 1 required' };
           const mean = n * p;
           const variance = n * p * (1 - p);
           const sd = Math.sqrt(variance);

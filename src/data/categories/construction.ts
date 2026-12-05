@@ -609,8 +609,8 @@ export const constructionCategory: Category = {
         calculate: (vals) => {
           const h = Number(vals.totalHeight);
           const tr = Number(vals.targetRiser);
-          if (tr <= 0) return { result: 'Target riser must be > 0' };
-          const numRisers = Math.round(h / tr);
+          if (h <= 0 || tr <= 0) return { result: 'Total height and target riser must be > 0' };
+          const numRisers = Math.max(1, Math.round(h / tr));
           const actualRiser = h / numRisers;
           const numTreads = numRisers - 1;
           const totalRun = numTreads * 10; // standard 10 inch tread

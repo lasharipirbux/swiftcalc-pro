@@ -381,3 +381,36 @@ export function getCategoryPopularCalculators(
   const extras = allCalculators.filter((c) => c.categoryId === categoryId && !seen.has(c.id));
   return [...curated, ...extras].slice(0, 8);
 }
+
+const PAIR_PARTNER_ID: Record<string, string> = {
+  'biz-ltv': 'biz-clv',
+  'biz-clv': 'biz-ltv',
+  'elec-led-resistor': 'elec-led-series',
+  'elec-led-series': 'elec-led-resistor',
+  'eng-thermal-expansion': 'eng-linear-thermal-expansion',
+  'eng-linear-thermal-expansion': 'eng-thermal-expansion',
+  're-cap-rate': 're-property-cap-rate',
+  're-property-cap-rate': 're-cap-rate',
+  'auto-finance-emi': 'auto-loan-emi',
+  'auto-loan-emi': 'auto-finance-emi',
+  'profit-margin-calc': 'business-profit-margin-calc',
+  'business-profit-margin-calc': 'profit-margin-calc',
+  'health-water-calc': 'health-water-target',
+  'health-water-target': 'health-water-calc',
+  'elec-bill-calc': 'elec-kwh-cost',
+  'elec-kwh-cost': 'elec-bill-calc',
+  'fraction-calc': 'math-fraction-arithmetic',
+  'math-fraction-arithmetic': 'fraction-calc',
+  'edu-final-exam-marks': 'edu-final-exam-weight',
+  'edu-final-exam-weight': 'edu-final-exam-marks',
+};
+
+export function getCompanionCalculator(
+  calculatorId: string,
+  allCalculators: CalculatorItem[]
+): CalculatorItem | undefined {
+  const partnerId = PAIR_PARTNER_ID[calculatorId];
+  if (!partnerId) return undefined;
+  return allCalculators.find((c) => c.id === partnerId);
+}
+

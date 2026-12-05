@@ -2,6 +2,7 @@ import { SITE_NAME } from '../config/site';
 
 export interface ElectricalCalculatorSeoEntry {
   seoTitle: string;
+  h1?: string;
   metaDescription: string;
   introDescription: string;
   howToUseSteps: string[];
@@ -46,11 +47,12 @@ export const electricalSeoFullMap: Record<string, ElectricalCalculatorSeoEntry> 
   },
 
   'elec-bill-calc': {
-    seoTitle: `How to Calculate Monthly Electricity Bill | ${SITE_NAME}`,
+    seoTitle: `Monthly Home Electricity Bill (PKR) | ${SITE_NAME}`,
+    h1: 'Monthly Home Electricity Bill Estimator (PKR)',
     metaDescription:
-      'See how to calculate monthly electricity bill charges quickly from metered kWh units consumed and your utility rate per kWh.',
+      'Estimate your monthly household electricity bill in PKR from meter kWh units and utility slab rate before your WAPDA or DISCO bill arrives.',
     introDescription:
-      'Budgeting household or office power expenses before the utility invoice arrives is straightforward once you know how to calculate monthly electricity bill totals from your meter reading. Enter total kilowatt-hours consumed during the billing cycle alongside your effective rate per kWh unit. Checking estimated energy charges mid-month helps families spot high usage early and keep monthly bills from jumping into higher tariff slabs.',
+      'Budgeting household electricity bills before the monthly WAPDA or DISCO invoice arrives is simple once you check your main electric meter reading. Enter total kWh units consumed during the billing cycle alongside your expected household slab rate per unit. Spotting rising AC or heater usage mid-month helps families adjust habits early and avoid jumping into steeper electricity tariff tiers.',
     howToUseSteps: [
       'Enter meter usage inside Units Consumed (kWh).',
       'Type your slab price per unit into Rate per Unit (PKR / kWh).',
@@ -59,19 +61,19 @@ export const electricalSeoFullMap: Record<string, ElectricalCalculatorSeoEntry> 
     formulaExplanation:
       'Utility electricity meters measure active energy consumption in kilowatt-hours (1 unit = 1,000 watts sustained for one hour). Multiplying billed units by your effective tariff yields base energy charges before taxes and surcharges. Formula: Total Bill (PKR) = Units Consumed (kWh) × Rate per Unit (PKR / kWh).',
     practicalExample:
-      'Consuming Units Consumed (kWh) = 350 at Rate per Unit (PKR / kWh) = 35 calculates an energy charge of PKR 12,250.',
+      'A household meter reading Units Consumed (kWh) = 420 at an effective slab Rate per Unit (PKR / kWh) = 38 computes a base monthly energy bill of PKR 15,960.',
     faqs: [
       {
-        q: 'Why is my printed utility bill sometimes higher than units times rate?',
-        a: 'Utilities often add fixed meter fees, fuel adjustments, sales taxes, and tiered slab surcharges onto base energy charges.',
+        q: 'Why does a utility bill include extra lines beyond base kWh charges?',
+        a: 'Distribution companies add fixed meter charges, fuel price adjustments, TV fees, and government GST on top of base unit costs.',
       },
       {
-        q: 'How do I read monthly units consumed from my electric meter?',
-        a: 'Subtract last month’s billed kWh meter reading from today’s current cumulative kWh display.',
+        q: 'How can families check mid-month units on a digital electric meter?',
+        a: 'Subtract last month’s printed previous reading from today’s cumulative kWh screen total to track monthly consumption early.',
       },
       {
-        q: 'How much electricity equals one kWh unit?',
-        a: 'Running a 1,000-watt iron, space heater, or kettle continuously for one hour uses exactly 1 kWh.',
+        q: 'Why do households try to stay below 200 or 300 monthly units?',
+        a: 'Crossing certain domestic kWh slab thresholds shifts household tariffs higher, making early mid-month monitoring very valuable.',
       },
     ],
     safetyNote:
@@ -211,11 +213,12 @@ export const electricalSeoFullMap: Record<string, ElectricalCalculatorSeoEntry> 
   },
 
   'elec-led-resistor': {
-    seoTitle: `How to Calculate LED Resistor Ohms Value | ${SITE_NAME}`,
+    seoTitle: `Single LED Resistor Calculator (Ohms & W) | ${SITE_NAME}`,
+    h1: 'Single Indicator LED Resistor Calculator',
     metaDescription:
-      'Find out how to calculate LED resistor ohms value and safe resistor wattage from DC supply volts, diode drop, and target milliamps.',
+      'Find the exact current-limiting resistor in Ohms and Watts for a single 5V, 9V, or 3.3V indicator LED on Arduino, Raspberry Pi, or hobby boards.',
     introDescription:
-      'Powering indicator LEDs from a 5V USB line, 9V battery, or 12V adapter without burning them out requires knowing how to calculate LED resistor ohms value accurately. Enter your DC power supply voltage, the LED’s forward voltage drop, and desired current in milliamps. Checking both the required resistance in Ohms and resistor power dissipation in Watts keeps hobby circuits cool and reliable.',
+      'Wiring a single indicator LED onto a 3.3V microcontroller pin, 5V USB line, or 9V bench rail requires one accurately sized resistor so the diode does not burn out. Enter your DC rail voltage, single-LED forward drop, and desired milliamp brightness. Checking exact Ohms and heat wattage guarantees cool operation on breadboards, Arduino projects, and status indicator panels.',
     howToUseSteps: [
       'Enter power supply voltage into Source Voltage (Volts).',
       'Type diode voltage drop inside LED Forward Voltage (Volts).',
@@ -224,19 +227,19 @@ export const electricalSeoFullMap: Record<string, ElectricalCalculatorSeoEntry> 
     formulaExplanation:
       'An LED drops its fixed forward voltage and risks burning out unless a series resistor absorbs remaining supply voltage at safe milliamp current. Dividing voltage excess by current in Amps gives resistance, and multiplying gives heat power. Formula: Ohms (Ω) = (Source Voltage − LED Forward Voltage) / (LED Current / 1000); Resistor Power (W) = (Source V − LED V) × Current (A).',
     practicalExample:
-      'Powering an LED with Source Voltage (Volts) = 12, LED Forward Voltage (Volts) = 2.2, and LED Current (Milliamps mA) = 20 (0.02 A) requires (12 − 2.2) / 0.02 = 490 Ohms Ω rated above 0.20 W.',
+      'Connecting a green indicator diode on a 5V Arduino pin with Source Voltage (Volts) = 5, LED Forward Voltage (Volts) = 2.1, and LED Current (Milliamps mA) = 15 (0.015 A) calculates (5 − 2.1) / 0.015 = 193 Ohms Ω at 0.04 W (pick a standard 220 Ω resistor).',
     faqs: [
       {
-        q: 'What forward voltage do red LEDs use compared with white or blue LEDs?',
-        a: 'Standard red and amber LEDs drop roughly 1.8V to 2.2V, while blue, green, and white LEDs drop 3.0V to 3.4V.',
+        q: 'Which standard resistor replaces a calculated 193-Ohm value?',
+        a: 'Always step up to the next standard E12 resistor—220 Ohms here—to keep single indicator LED current safely below its limit.',
       },
       {
-        q: 'Which standard resistor replaces an odd value like 490 Ohms?',
-        a: 'Round up to the nearest standard E12 value, such as 510 or 560 Ohms, to protect diode lifespan.',
+        q: 'How much current should a 3.3V or 5V Arduino pin feed an indicator LED?',
+        a: 'Running 5 mA to 15 mA gives bright indicator visibility while staying well inside microcontroller GPIO pin limits.',
       },
       {
-        q: 'Why should I check the resistor wattage rating too?',
-        a: 'If dissipation exceeds 0.125 watts, using a 1/4W or 1/2W resistor prevents overheating.',
+        q: 'When is a tiny 1/8W or 1/4W resistor safe for one indicator LED?',
+        a: 'Because 0.04 W sits far below 0.125 W and 0.25 W ratings, any standard axial 1/4W carbon or metal-film resistor stays cool.',
       },
     ],
     safetyNote:
@@ -277,11 +280,12 @@ export const electricalSeoFullMap: Record<string, ElectricalCalculatorSeoEntry> 
   },
 
   'elec-kwh-cost': {
-    seoTitle: `How to Calculate kWh Energy Cost per Unit | ${SITE_NAME}`,
+    seoTitle: `Sub-Meter & Tenant kWh Cost Split | ${SITE_NAME}`,
+    h1: 'Sub-Meter & Equipment kWh Energy Cost Calculator',
     metaDescription:
-      'See how to calculate kWh energy cost per unit from sub-meter energy readings and local electricity tariffs for accurate expense splits.',
+      'Calculate exact sub-meter electricity charges in PKR per kWh for rental floors, shared workshops, EV chargers, and equipment cost splitting.',
     introDescription:
-      'Splitting shared monthly electric bills across rental floors, workshops, or EV chargers stays fair and transparent when you know how to calculate kWh energy cost per unit accurately. Enter total kilowatt-hour consumption recorded on a dedicated sub-meter alongside your agreed tariff rate per kWh unit. Computing direct energy charges in seconds settles tenant invoices cleanly and tracks workshop machine power usage.',
+      'Landlords billing upper-floor tenants, workshop operators costing CNC or welding power, and EV owners metering garage chargers need fast per-kWh sub-meter billing. Enter measured kilowatt-hours from a private sub-meter alongside your agreed blended unit rate. Multiplying exact kWh usage by your blended tariff settles tenant invoices and equipment operating costs transparently.',
     howToUseSteps: [
       'Enter measured energy usage inside Energy Consumed (kWh).',
       'Type unit electricity cost in Tariff Rate (PKR / kWh).',
@@ -290,19 +294,19 @@ export const electricalSeoFullMap: Record<string, ElectricalCalculatorSeoEntry> 
     formulaExplanation:
       'Electricity billing translates continuous power over hours directly into discrete kilowatt-hour blocks priced at your local utility tariff. Multiplying kWh units by tariff computes direct energy cost cleanly for sub-meters and tenant billing. Formula: Energy Cost (PKR) = Energy Consumed (kWh) × Tariff Rate (PKR / kWh).',
     practicalExample:
-      'Measuring Energy Consumed (kWh) = 250 on a sub-meter at Tariff Rate (PKR / kWh) = 32 equals 250 × 32 = PKR 8,000.',
+      'An upstairs rental sub-meter logging Energy Consumed (kWh) = 180 at an agreed blended Tariff Rate (PKR / kWh) = 42 calculates 180 × 42 = PKR 7,560.',
     faqs: [
       {
-        q: 'How do landlords split one main utility bill across two apartments?',
-        a: 'Read monthly kWh from a dedicated floor sub-meter and multiply by the blended utility rate per unit.',
+        q: 'How do landlords find a fair blended tariff rate to split a shared meter?',
+        a: 'Divide last month’s total payable main utility invoice—including GST and surcharges—by total billed main-meter kWh.',
       },
       {
-        q: 'How do I calculate an all-inclusive rate per kWh from an older bill?',
-        a: 'Divide last month’s total payable bill amount by total billed kWh units to include taxes and surcharges.',
+        q: 'Can this price electricity used by a dedicated garage EV charger or compressor?',
+        a: 'Yes—read monthly kWh directly from an inline DIN-rail meter and multiply by your workshop or home tariff.',
       },
       {
-        q: 'Do time-of-use meters charge different kWh rates by hour?',
-        a: 'Yes, peak evening hours on commercial and three-phase meters generally cost more per kWh than off-peak hours.',
+        q: 'What should I enter if commercial Time-of-Use rates split peak and off-peak kWh?',
+        a: 'Calculate peak and off-peak kWh batches separately at their respective peak and off-peak rates, then sum both totals.',
       },
     ],
     safetyNote:
@@ -869,11 +873,12 @@ export const electricalSeoFullMap: Record<string, ElectricalCalculatorSeoEntry> 
   },
 
   'elec-led-series': {
-    seoTitle: `How to Size Series Resistor for an LED | ${SITE_NAME}`,
+    seoTitle: `LED Series String Resistor Calculator 12V | ${SITE_NAME}`,
+    h1: 'Multi-LED Series String Resistor Calculator',
     metaDescription:
-      'See how to size series resistor for an LED in Ohms and Watts from DC rail voltage, LED forward drop, and target current in mA.',
+      'Calculate series resistor Ohms and power rating for multiple LEDs wired end-to-end on 12V or 24V car, cabinet, and signage DC power rails.',
     introDescription:
-      'Wiring single indicator diodes or series LED strings on 5V, 12V, or 24V supplies depends on knowing how to size series resistor for an LED correctly. Enter your DC source voltage, the LED forward drop in Volts, and desired milliamp current to calculate protective resistance and resistor heat dissipation. Adding the right series resistor stops forward-biased junctions from overheating within seconds.',
+      'Wiring two, three, or five LEDs end-to-end on a 12V vehicle battery or 24V signage power supply saves power and reduces resistor heat. Sum the individual forward voltages of every LED in your series chain, enter that combined drop alongside your DC rail voltage, and pick target string current. Getting exact series resistance avoids dimmer strings or burnt end diodes.',
     howToUseSteps: [
       'Type DC rail supply inside Source Voltage (V).',
       'Enter diode forward drop in LED Forward Voltage (V).',
@@ -882,19 +887,19 @@ export const electricalSeoFullMap: Record<string, ElectricalCalculatorSeoEntry> 
     formulaExplanation:
       'To prevent thermal runaway across forward-biased LED junctions, a current-limiting resistor drops the leftover potential difference between Source Voltage and LED Forward Voltage while restricting circuit current safely. Formula: Resistor (Ω) = (Source Voltage − LED Forward Voltage) / (LED Current / 1000); Power Dissipation (W) = (Source V − LED V) × Current (A).',
     practicalExample:
-      'Driving a 2.0V indicator from USB power using Source Voltage (V) = 5, LED Forward Voltage (V) = 2.0, and LED Current (mA) = 15 (0.015 A) outputs Resistor = 200.0 Ω and Power Dissipation: 0.05 Watts.',
+      'Wiring three 3.2V white LEDs end-to-end (combined LED Forward Voltage (V) = 9.6) on a Source Voltage (V) = 12 automotive rail at LED Current (mA) = 20 (0.020 A) outputs Resistor = 120.0 Ω and Power Dissipation: 0.05 Watts.',
     faqs: [
       {
-        q: 'Can one series resistor protect two LEDs wired in series?',
-        a: 'Yes, add their forward voltages together (e.g., 2.0V + 2.0V = 4.0V) and enter the sum as LED forward voltage.',
+        q: 'How do you enter three or four LEDs wired in one series chain?',
+        a: 'Multiply single-LED forward drop by diode count—for instance, three 3.2V white LEDs in series equal 9.6V in LED Forward Voltage.',
       },
       {
-        q: 'Should multiple parallel LEDs share a single resistor?',
-        a: 'No, small diode differences make one LED draw excess current and fail; give each parallel branch its own resistor.',
+        q: 'Why does chaining three LEDs on 12V waste far less heat than one LED?',
+        a: 'The three LEDs use 9.6V productively as light, leaving only 2.4V (0.05W) across the resistor instead of burning off 8.8V as heat.',
       },
       {
-        q: 'What happens if supply voltage is below LED forward voltage?',
-        a: 'The LED stays dark because the DC supply lacks enough voltage to overcome the semiconductor junction barrier.',
+        q: 'Can parallel LED chains safely share a single series resistor?',
+        a: 'No—slight voltage variations cause one branch to hog current and fail early; give every separate series string its own resistor.',
       },
     ],
     safetyNote:

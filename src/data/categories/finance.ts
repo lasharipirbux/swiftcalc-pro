@@ -43,7 +43,11 @@ export const financeCategory: Category = {
           let contrib = Number(vals.principal);
           const r = Number(vals.rate) / 100;
           const m = Number(vals.contrib);
-          for (let i = 0; i < Number(vals.years) * 12; i++) {
+          const yrs = Number(vals.years);
+          if (!Number.isFinite(yrs) || yrs < 0 || yrs > 500) {
+            return { result: 'Enter a duration between 0 and 500 years' };
+          }
+          for (let i = 0; i < yrs * 12; i++) {
             total = (total + m) * (1 + r / 12);
             contrib += m;
           }
@@ -393,7 +397,11 @@ export const financeCategory: Category = {
           let invested = Number(vals.initial);
           const r = Number(vals.rate) / 100;
           const m = Number(vals.sip);
-          for (let i = 0; i < Number(vals.years) * 12; i++) {
+          const yrs = Number(vals.years);
+          if (!Number.isFinite(yrs) || yrs < 0 || yrs > 500) {
+            return { result: 'Enter a duration between 0 and 500 years' };
+          }
+          for (let i = 0; i < yrs * 12; i++) {
             total = (total + m) * (1 + r / 12);
             invested += m;
           }
@@ -533,7 +541,7 @@ export const financeCategory: Category = {
           const init = Number(vals.initial);
           const fin = Number(vals.final);
           const yrs = Number(vals.years);
-          if (init <= 0 || yrs <= 0) return { result: 'Initial value and years must be > 0' };
+          if (init <= 0 || fin < 0 || yrs <= 0) return { result: 'Initial value & years must be > 0 (Final ≥ 0)' };
           const cagr = (Math.pow(fin / init, 1 / yrs) - 1) * 100;
           return {
             result: `${cagr.toFixed(2)}% CAGR`,
@@ -557,7 +565,11 @@ export const financeCategory: Category = {
           let total = Number(vals.currentSavings);
           const r = Number(vals.returnRate) / 100;
           const m = Number(vals.monthlySaving);
-          const months = Number(vals.years) * 12;
+          const yrs = Number(vals.years);
+          if (!Number.isFinite(yrs) || yrs < 0 || yrs > 500) {
+            return { result: 'Enter years to retirement between 0 and 500' };
+          }
+          const months = yrs * 12;
           for (let i = 0; i < months; i++) {
             total = (total + m) * (1 + r / 12);
           }
@@ -623,9 +635,10 @@ export const financeCategory: Category = {
           const b = Number(vals.balance);
           const r = Number(vals.rate) / 100 / 12;
           const extra = Number(vals.extra);
+          if (b <= 0) return { result: '0 Months (No debt balance)' };
           const basePayment = b * 0.05 + extra;
           if (basePayment <= b * r) return { result: 'Monthly payment too low to cover interest' };
-          const months = -Math.log(1 - (b * r) / basePayment) / Math.log(1 + r);
+          const months = r === 0 ? b / basePayment : -Math.log(1 - (b * r) / basePayment) / Math.log(1 + r);
           return {
             result: `~${Math.ceil(months)} Months to Payoff`,
             secondaryResult: `Total monthly installment: PKR ${Math.round(basePayment).toLocaleString()}`,
@@ -653,6 +666,7 @@ export const financeCategory: Category = {
           const matchPct = Math.max(0, Number(vals.employerMatchPct) || 0) / 100;
           const rate = (Number(vals.annualReturn) || 0) / 100;
           const years = Math.max(0, Math.round(Number(vals.years) || 0));
+          if (years > 500) return { result: 'Enter years to retirement between 0 and 500' };
 
           const monthlyRate = rate / 12;
           const totalMonths = years * 12;
@@ -793,6 +807,7 @@ export const financeCategory: Category = {
           const contrib = Math.max(0, Number(vals.annualContrib) || 0);
           const r = (Number(vals.annualReturn) || 0) / 100;
           const yrs = Math.max(0, Math.round(Number(vals.years) || 0));
+          if (yrs > 500) return { result: 'Enter years invested between 0 and 500' };
           const curTax = Math.min(99, Math.max(0, Number(vals.currentTax) || 0)) / 100;
           const retTax = Math.min(99, Math.max(0, Number(vals.retirementTax) || 0)) / 100;
 
@@ -833,6 +848,7 @@ export const financeCategory: Category = {
           const monthly = Math.max(0, Number(vals.monthlyContrib) || 0);
           const r = (Number(vals.annualReturn) || 0) / 100 / 12;
           const years = Math.max(0, Math.round(Number(vals.years) || 0));
+          if (years > 500) return { result: 'Enter years until college between 0 and 500' };
           const taxPct = Math.max(0, Number(vals.stateTaxBenefit) || 0) / 100;
 
           const months = years * 12;

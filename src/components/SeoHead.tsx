@@ -53,6 +53,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
       upsertMeta('property', 'og:site_name', SITE_NAME);
       upsertMeta('property', 'og:title', title);
       upsertMeta('property', 'og:description', desc);
+      upsertMeta('property', 'og:image', `${baseUrl}/pwa-512x512.png`);
       if (canonical) {
         upsertMeta('property', 'og:url', canonical);
       } else {
@@ -61,6 +62,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
       upsertMeta('name', 'twitter:card', 'summary_large_image');
       upsertMeta('name', 'twitter:title', title);
       upsertMeta('name', 'twitter:description', desc);
+      upsertMeta('name', 'twitter:image', `${baseUrl}/pwa-512x512.png`);
 
       let canonicalLink = document.querySelector('link[rel="canonical"]');
       if (canonical) {

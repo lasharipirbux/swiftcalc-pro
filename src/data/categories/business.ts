@@ -536,7 +536,7 @@ export const businessCategory: Category = {
           const d = Number(vals.demand);
           const s = Number(vals.orderCost);
           const h = Number(vals.holdingCost);
-          if (h <= 0) return { result: 'Holding cost must be > 0' };
+          if (h <= 0 || d < 0 || s < 0) return { result: 'Holding cost must be > 0 and demand/order cost ≥ 0' };
           const eoq = Math.sqrt((2 * d * s) / h);
           return {
             result: `${Math.round(eoq).toLocaleString()} units`,
@@ -601,12 +601,12 @@ export const businessCategory: Category = {
         calculate: (vals) => {
           const cogs = Number(vals.cogs);
           const inv = Number(vals.inventory);
-          if (inv <= 0) return { result: 'Average inventory must be > 0' };
+          if (inv <= 0 || cogs < 0) return { result: 'Inventory must be > 0 and COGS ≥ 0' };
           const turnover = cogs / inv;
-          const daysToSell = 365 / turnover;
+          const daysToSell = turnover > 0 ? 365 / turnover : 0;
           return {
             result: `${turnover.toFixed(2)} Turns / Year`,
-            secondaryResult: `Average days to sell inventory: ~${daysToSell.toFixed(1)} days`,
+            secondaryResult: turnover > 0 ? `Average days to sell inventory: ~${daysToSell.toFixed(1)} days` : 'Average days to sell inventory: N/A (0 COGS)',
             formula: 'Inventory Turnover = COGS / Average Inventory'
           };
         }

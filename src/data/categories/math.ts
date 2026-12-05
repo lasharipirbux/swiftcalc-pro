@@ -16,7 +16,13 @@ export const mathCategory: Category = {
         calculate: (vals) => {
           try {
             const sanitized = String(vals.expression || '0').replace(/[^0-9+\-*/().%]/g, '');
+            if (!sanitized.trim()) {
+              return { result: 'Enter a valid math expression', formula: 'Arithmetic syntax error' };
+            }
             const res = Function(`return ${sanitized}`)();
+            if (typeof res !== 'number' || !Number.isFinite(res)) {
+              return { result: 'Cannot divide by zero or result too large', formula: `Expression: ${vals.expression}` };
+            }
             return { result: res, formula: `Expression: ${vals.expression}`, steps: [`Evaluated: ${sanitized}`, `Result: ${res}`] };
           } catch {
             return { result: 'Invalid Expression', formula: 'Arithmetic syntax error' };
@@ -43,10 +49,20 @@ export const mathCategory: Category = {
             case 'sin': res = Math.sin(rad); break;
             case 'cos': res = Math.cos(rad); break;
             case 'tan': res = Math.tan(rad); break;
-            case 'sqrt': res = Math.sqrt(n); break;
-            case 'ln': res = Math.log(n); break;
-            case 'log10': res = Math.log10(n); break;
+            case 'sqrt':
+              if (n < 0) return { result: 'Enter a non-negative number (≥ 0) for √', formula: `sqrt(${n})` };
+              res = Math.sqrt(n);
+              break;
+            case 'ln':
+              if (n <= 0) return { result: 'Enter a positive number (> 0) for ln', formula: `ln(${n})` };
+              res = Math.log(n);
+              break;
+            case 'log10':
+              if (n <= 0) return { result: 'Enter a positive number (> 0) for log10', formula: `log10(${n})` };
+              res = Math.log10(n);
+              break;
           }
+          if (!Number.isFinite(res)) return { result: 'Result undefined or too large', formula: `${vals.op}(${n})` };
           return { result: Number(res.toFixed(6)), formula: `${vals.op}(${n})`, steps: [`Computed ${vals.op} on ${n}`] };
         }
       },
@@ -65,6 +81,7 @@ export const mathCategory: Category = {
         calculate: (vals) => {
           const n1 = Number(vals.n1), d1 = Number(vals.d1), n2 = Number(vals.n2), d2 = Number(vals.d2);
           if (d1 === 0 || d2 === 0) return { result: 'Denominator cannot be zero' };
+          if (vals.op === '/' && n2 === 0) return { result: 'Cannot divide by zero fraction' };
           let rn = 0, rd = 1;
           switch (vals.op) {
             case '+': rn = n1 * d2 + n2 * d1; rd = d1 * d2; break;
@@ -72,8 +89,21 @@ export const mathCategory: Category = {
             case '*': rn = n1 * n2; rd = d1 * d2; break;
             case '/': rn = n1 * d2; rd = d1 * n2; break;
           }
-          const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
-          const common = gcd(Math.abs(rn), Math.abs(rd));
+          if (!Number.isFinite(rn) || !Number.isFinite(rd) || rd === 0) {
+            return { result: 'Numbers too large to simplify fraction' };
+          }
+          const gcd = (a: number, b: number): number => {
+            let x = Math.round(Math.abs(a));
+            let y = Math.round(Math.abs(b));
+            let iter = 0;
+            while (y > 0 && iter++ < 1000) {
+              const t = x % y;
+              x = y;
+              y = t;
+            }
+            return x || 1;
+          };
+          const common = Number.isInteger(rn) && Number.isInteger(rd) ? gcd(rn, rd) : 1;
           const sn = rn / common;
           const sd = rd / common;
           return { result: `${sn}/${sd}`, secondaryResult: `Decimal: ${(rn / rd).toFixed(4)}`, formula: `Fraction arithmetic with simplification` };
@@ -87,10 +117,26 @@ export const mathCategory: Category = {
         inputs: [{ id: 'dec', label: 'Decimal Value', type: 'number', defaultValue: 0.75 }],
         calculate: (vals) => {
           const d = Number(vals.dec);
-          const len = String(d).split('.')[1]?.length || 0;
+          if (!Number.isFinite(d) || Math.abs(d) > 1e12) {
+            return { result: 'Enter a decimal within ±1,000,000,000,000' };
+          }
+          const decStr = String(d);
+          if (decStr.includes('e') || decStr.includes('E')) {
+            return { result: `${d} / 1`, formula: `Decimal ${d} in fraction form` };
+          }
+          const len = Math.min(9, decStr.split('.')[1]?.length || 0);
           const denominator = Math.pow(10, len);
-          const numerator = d * denominator;
-          const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+          const numerator = Math.round(d * denominator);
+          const gcd = (a: number, b: number): number => {
+            let x = Math.abs(a);
+            let y = Math.abs(b);
+            while (y > 0) {
+              const t = x % y;
+              x = y;
+              y = t;
+            }
+            return x || 1;
+          };
           const common = gcd(numerator, denominator);
           return { result: `${numerator / common} / ${denominator / common}`, formula: `Decimal ${d} converted to reduced fraction` };
         }
@@ -143,6 +189,13 @@ export const mathCategory: Category = {
         inputs: [{ id: 'num', label: 'Number', type: 'number', defaultValue: 144 }],
         calculate: (vals) => {
           const n = Number(vals.num);
+          if (n < 0) {
+            return {
+              result: 'Enter a non-negative number (≥ 0) for √',
+              secondaryResult: `Cube Root: ${Math.cbrt(n).toFixed(4)}`,
+              formula: `√n and ∛n`,
+            };
+          }
           return { result: `Square Root: ${Math.sqrt(n).toFixed(4)}`, secondaryResult: `Cube Root: ${Math.cbrt(n).toFixed(4)}`, formula: `√n and ∛n` };
         }
       },
@@ -164,10 +217,23 @@ export const mathCategory: Category = {
         description: 'Find least common multiple and greatest common divisor.',
         inputs: [{ id: 'a', label: 'Number 1', type: 'number', defaultValue: 36 }, { id: 'b', label: 'Number 2', type: 'number', defaultValue: 48 }],
         calculate: (vals) => {
-          const x = Math.abs(Number(vals.a)), y = Math.abs(Number(vals.b));
-          const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+          const x = Math.round(Math.abs(Number(vals.a)));
+          const y = Math.round(Math.abs(Number(vals.b)));
+          if (!Number.isFinite(x) || !Number.isFinite(y) || x > 1e15 || y > 1e15) {
+            return { result: 'Enter integers within ±1,000,000,000,000,000' };
+          }
+          const gcd = (a: number, b: number): number => {
+            let p = a;
+            let q = b;
+            while (q > 0) {
+              const t = p % q;
+              p = q;
+              q = t;
+            }
+            return p;
+          };
           const g = gcd(x, y);
-          const l = (x && y) ? (x * y) / g : 0;
+          const l = x && y && g ? (x * y) / g : 0;
           return { result: `GCD: ${g} | LCM: ${l}`, formula: `Euclidean algorithm` };
         }
       },
@@ -178,11 +244,17 @@ export const mathCategory: Category = {
         description: 'Check if a number is prime and find its factors.',
         inputs: [{ id: 'num', label: 'Integer', type: 'number', defaultValue: 97 }],
         calculate: (vals) => {
-          const n = Math.abs(parseInt(String(vals.num)) || 0);
+          const raw = Number(vals.num);
+          if (!Number.isFinite(raw) || Math.abs(raw) > 1e12) {
+            return { result: 'Enter an integer up to 1,000,000,000,000' };
+          }
+          const n = Math.abs(Math.trunc(raw));
           if (n <= 1) return { result: 'Not Prime' };
+          if (n <= 3) return { result: 'Prime Number', formula: `Primality test up to √n` };
+          if (n % 2 === 0 || n % 3 === 0) return { result: 'Composite Number', formula: `Primality test up to √n` };
           let isPrime = true;
-          for (let i = 2; i <= Math.sqrt(n); i++) {
-            if (n % i === 0) { isPrime = false; break; }
+          for (let i = 5; i * i <= n; i += 6) {
+            if (n % i === 0 || n % (i + 2) === 0) { isPrime = false; break; }
           }
           return { result: isPrime ? 'Prime Number' : 'Composite Number', formula: `Primality test up to √n` };
         }
@@ -409,7 +481,9 @@ export const mathCategory: Category = {
           const a = Number(vals.a);
           const r = Number(vals.r);
           const n = Number(vals.n);
+          if (n < 1) return { result: 'Term number (n) must be 1 or greater' };
           const nthTerm = a * Math.pow(r, n - 1);
+          if (!Number.isFinite(nthTerm)) return { result: 'Result is too large to display' };
           return {
             result: `n-th Term = ${nthTerm}`,
             secondaryResult: `First term: ${a} | Ratio: ${r}`,
@@ -451,9 +525,17 @@ export const mathCategory: Category = {
           const n = Math.round(Number(vals.n));
           const r = Math.round(Number(vals.r));
           if (r > n || n < 0 || r < 0) return { result: 'Invalid inputs (n >= r >= 0)' };
-          const factorial = (num: number): number => (num <= 1 ? 1 : num * factorial(num - 1));
+          if (n > 170) return { result: 'Enter n ≤ 170 to avoid overflow' };
+          const factorial = (num: number): number => {
+            let res = 1;
+            for (let i = 2; i <= num; i++) res *= i;
+            return res;
+          };
           const nPr = factorial(n) / factorial(n - r);
           const nCr = factorial(n) / (factorial(r) * factorial(n - r));
+          if (!Number.isFinite(nPr) || !Number.isFinite(nCr)) {
+            return { result: 'Result too large to compute' };
+          }
           return {
             result: `nPr = ${nPr.toLocaleString()} | nCr = ${nCr.toLocaleString()}`,
             secondaryResult: `For n = ${n}, r = ${r}`,
@@ -470,20 +552,27 @@ export const mathCategory: Category = {
           { id: 'num', label: 'Number to Factorize', type: 'number', defaultValue: 360 }
         ],
         calculate: (vals) => {
-          let n = Math.round(Number(vals.num));
+          const raw = Number(vals.num);
+          if (!Number.isFinite(raw) || raw > 1e12) {
+            return { result: 'Enter an integer between 2 and 1,000,000,000,000' };
+          }
+          let n = Math.round(raw);
           if (n <= 1) return { result: 'Enter an integer greater than 1' };
           const factors: number[] = [];
-          let d = 2;
-          while (n > 1) {
+          while (n % 2 === 0) {
+            factors.push(2);
+            n /= 2;
+          }
+          let d = 3;
+          while (d * d <= n) {
             while (n % d === 0) {
               factors.push(d);
-              n = n / d;
+              n /= d;
             }
-            d++;
-            if (d * d > n && n > 1) {
-              factors.push(n);
-              break;
-            }
+            d += 2;
+          }
+          if (n > 1) {
+            factors.push(n);
           }
           return {
             result: `Prime Factors: ${factors.join(' × ')}`,
@@ -528,8 +617,21 @@ export const mathCategory: Category = {
             resN = n1 * d2;
             resD = d1 * n2;
           }
-          const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
-          const common = gcd(Math.abs(resN), Math.abs(resD));
+          if (!Number.isFinite(resN) || !Number.isFinite(resD) || resD === 0) {
+            return { result: 'Numbers too large to simplify fraction' };
+          }
+          const gcd = (a: number, b: number): number => {
+            let x = Math.round(Math.abs(a));
+            let y = Math.round(Math.abs(b));
+            let iter = 0;
+            while (y > 0 && iter++ < 1000) {
+              const t = x % y;
+              x = y;
+              y = t;
+            }
+            return x || 1;
+          };
+          const common = Number.isInteger(resN) && Number.isInteger(resD) ? gcd(resN, resD) : 1;
           const simpN = resN / common;
           const simpD = resD / common;
           return {

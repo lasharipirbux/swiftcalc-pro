@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { CalculatorItem, CalculationHistoryItem } from '../types';
 import { categories } from '../data/calculatorsData';
-import { getRelatedCalculators } from '../data/internalLinks';
+import { getRelatedCalculators, getCompanionCalculator } from '../data/internalLinks';
 import { getCalculatorSlug } from '../utils/slugs';
 import { formatCalculatorResult } from '../utils/formatResult';
 import { safeCalculate } from '../utils/safeCalculate';
@@ -108,7 +108,7 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
   }, [inputValues]);
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(formattedResult);
+    navigator.clipboard?.writeText(formattedResult).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -124,6 +124,11 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
     [calculator]
   );
 
+  const companionCalculator = useMemo(() => {
+    const allCalculators = categories.flatMap((c) => c.calculators);
+    return getCompanionCalculator(calculator.id, allCalculators);
+  }, [calculator]);
+
   return (
     <div className="space-y-8">
       
@@ -131,11 +136,35 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
       <nav aria-label="Breadcrumb" className="text-xs font-medium text-slate-500 dark:text-slate-400">
         <ol className="flex items-center gap-2 flex-wrap">
           <li>
-            <button onClick={onBack} className="hover:text-emerald-600 transition-colors">Home</button>
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                onBack();
+              }}
+              className="hover:text-emerald-600 transition-colors"
+            >
+              Home
+            </a>
           </li>
           <li className="text-slate-300 dark:text-slate-700">/</li>
           <li>
-            <span className="text-slate-600 dark:text-slate-300">{categoryName}</span>
+            <a
+              href={`/category/${calculator.categoryId}`}
+              onClick={(e) => {
+                e.preventDefault();
+                if (onSelectCategory) {
+                  onSelectCategory(calculator.categoryId);
+                } else {
+                  window.history.pushState({}, '', `/category/${calculator.categoryId}`);
+                  window.dispatchEvent(new PopStateEvent('popstate'));
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+              }}
+              className="text-slate-600 dark:text-slate-300 hover:text-emerald-600 transition-colors"
+            >
+              {categoryName}
+            </a>
           </li>
           <li className="text-slate-300 dark:text-slate-700">/</li>
           <li className="text-emerald-600 dark:text-emerald-400 font-semibold truncate max-w-[220px]" aria-current="page">
@@ -148,13 +177,18 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
         
         {/* Top Bar */}
         <div className="flex items-center justify-between pb-6 border-b border-slate-100 dark:border-slate-800 mb-8">
-          <button
-            onClick={onBack}
-            className="flex items-center gap-2 text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 transition-colors"
+          <a
+            href="/"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+              e.preventDefault();
+              onBack();
+            }}
+            className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Calculators</span>
-          </button>
+          </a>
 
           <div className="flex items-center gap-3">
             <span className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider bg-slate-100 dark:bg-slate-800 px-3 py-1 rounded-full">
@@ -178,11 +212,35 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
         {/* Calculator Header (Single H1 per page) */}
         <div className="mb-8">
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-2">
-            {calculator.name}
+            {seoContent.h1 || calculator.name}
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
             {calculator.description}
           </p>
+          {companionCalculator && (() => {
+            const compSlug = getCalculatorSlug(companionCalculator);
+            return (
+              <p className="mt-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                Related calculator:{' '}
+                <a
+                  href={compSlug}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (onSelectCalculator) {
+                      onSelectCalculator(companionCalculator);
+                    } else {
+                      window.history.pushState({}, '', compSlug);
+                      window.dispatchEvent(new PopStateEvent('popstate'));
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                  }}
+                  className="font-semibold text-emerald-600 dark:text-emerald-400 hover:text-purple-600 dark:hover:text-purple-400 underline underline-offset-2 transition-colors"
+                >
+                  {companionCalculator.name}
+                </a>
+              </p>
+            );
+          })()}
           {isPakistanSpecific && (
             <p className="inline-block mt-2 px-2.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-xs font-medium text-emerald-700 dark:text-emerald-300">
               Pakistan-specific calculator
@@ -431,7 +489,7 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
 
         {/* Structured Educational Content */}
         <article className="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800 space-y-7 text-left text-slate-700 dark:text-slate-300">
-          {(calculator.categoryId === 'datetime' || calculator.categoryId === 'math' || calculator.categoryId === 'finance' || calculator.categoryId === 'business' || calculator.categoryId === 'health' || calculator.categoryId === 'electrical' || calculator.categoryId === 'engineering' || calculator.categoryId === 'realestate' || calculator.categoryId === 'cooking' || calculator.categoryId === 'statistics' || calculator.categoryId === 'tech') && seoContent.intro && (
+          {seoContent.intro && (
             <section className="space-y-2.5">
               <p className="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                 {seoContent.intro}

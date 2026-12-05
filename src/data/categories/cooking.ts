@@ -345,6 +345,7 @@ export const cookingCategory: Category = {
         calculate: (vals) => {
           const f = Number(vals.flour);
           const hyd = Number(vals.hydration);
+          if (f < 0 || hyd < 0) return { result: 'Flour weight and hydration must be 0 or greater' };
           const water = f * (hyd / 100);
           const salt = f * 0.025; // 2.5% salt
           const yeast = f * 0.005; // 0.5% yeast
@@ -667,9 +668,11 @@ export const cookingCategory: Category = {
         calculate: (vals) => {
           const s = Number(vals.spiritMl);
           const t = Number(vals.shakeTime);
+          if (s < 0 || t < 0) return { result: 'Spirit volume and shake time must be 0 or greater' };
           // Approx 0.15 ml water melt per second of agitation
           const meltMl = t * 0.18;
           const totalVol = s + meltMl;
+          if (totalVol <= 0) return { result: 'Enter spirit volume or shake time > 0' };
           const dilutionPct = (meltMl / totalVol) * 100;
           return {
             result: `Total Volume: ${totalVol.toFixed(1)} ml (${dilutionPct.toFixed(1)}% dilution)`,

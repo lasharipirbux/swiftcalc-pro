@@ -2,6 +2,7 @@ import { SITE_NAME } from '../config/site';
 
 export interface RealestateCalculatorSeoEntry {
   seoTitle: string;
+  h1?: string;
   metaDescription: string;
   introDescription: string;
   howToUseSteps: string[];
@@ -351,11 +352,12 @@ export const realestateSeoFullMap: Record<string, RealestateCalculatorSeoEntry> 
   },
 
   're-cap-rate': {
-    seoTitle: `How to Calculate Rent Cap Rate on Property | ${SITE_NAME}`,
+    seoTitle: `Residential Rent Cap Rate Calculator | ${SITE_NAME}`,
+    h1: 'Residential Rent Capitalization Rate Calculator',
     metaDescription:
-      'Learn how to calculate rent cap rate on property from annual net operating income and purchase price in PKR.',
+      'Calculate residential rent cap rate from net annual house or flat income and purchase price in PKR to compare landlord cash returns cleanly.',
     introDescription:
-      'Comparing two income properties with completely different asking prices requires a debt-free profitability benchmark. Knowing how to calculate rent cap rate on property lets you divide yearly net operating income by total asset price to produce one clean return percentage. Investors rely on this figure to judge whether a commercial floor, shop, or rental home generates strong annual cash flow relative to neighborhood market risk.',
+      'Evaluating apartments, duplex portions, and rental homes starts with comparing net yearly lease income against total asking price on a debt-free basis. Enter annual rent left after society dues, routine repairs, and vacancy reserves alongside the flat or house price. Viewing residential rent cap rate helps landlords judge whether rental cash flow justifies the purchase price.',
     howToUseSteps: [
       'Type annual rental profit after upkeep costs inside Net Operating Income - NOI (PKR / year).',
       'Enter total asset price in rupees into Property Value / Cost (PKR).',
@@ -364,19 +366,19 @@ export const realestateSeoFullMap: Record<string, RealestateCalculatorSeoEntry> 
     formulaExplanation:
       'Rent capitalization rate evaluates real estate profitability independently of bank debt by dividing yearly Net Operating Income (gross rent minus operating expenses) by total property price. Formula: Cap Rate (%) = [Net Operating Income (PKR / year) / Property Value (PKR)] × 100.',
     practicalExample:
-      'A commercial plaza earning Net Operating Income - NOI (PKR / year) = 1,200,000 on Property Value / Cost (PKR) = 15,000,000 delivers an 8.00% Cap Rate.',
+      'Leasing a residential apartment bought for Property Value / Cost (PKR) = 16,000,000 that nets Net Operating Income - NOI (PKR / year) = 960,000 after society maintenance yields a 6.00% Cap Rate.',
     faqs: [
       {
-        q: 'Should monthly mortgage installments be subtracted before entering NOI?',
-        a: 'No, exclude financing payments from NOI so capitalization rate compares properties strictly on an all-cash basis.',
+        q: 'What rent cap rate is common for residential apartments and houses?',
+        a: 'Residential flats and houses typically yield 4% to 6.5% cap rates in major cities because home values also factor in long-term appreciation.',
       },
       {
-        q: 'Does a higher cap rate automatically mean a safer investment?',
-        a: 'Not always—higher cap rates often reflect higher tenant turnover or older buildings, whereas prime locations trade at lower cap rates.',
+        q: 'Should expected tenant vacancy months be removed from NOI?',
+        a: 'Yes—budgeting 11 months of collected rent minus annual society charges and repairs keeps residential NOI realistic.',
       },
       {
-        q: 'Can cap rate help estimate what a rental building is worth?',
-        a: 'Yes, dividing a building’s annual NOI by the local neighborhood cap rate gives a solid market valuation estimate.',
+        q: 'Why exclude home loan installments when computing rent cap rate?',
+        a: 'Leaving mortgage EMIs out puts cash buyers and financed buyers on the exact same baseline when comparing listings.',
       },
     ],
   },
@@ -785,11 +787,12 @@ export const realestateSeoFullMap: Record<string, RealestateCalculatorSeoEntry> 
   },
 
   're-property-cap-rate': {
-    seoTitle: `Calculate Property Cap Rate From Annual NOI | ${SITE_NAME}`,
+    seoTitle: `Commercial Property Cap Rate & NOI Tool | ${SITE_NAME}`,
+    h1: 'Commercial Property Cap Rate & Valuation Calculator',
     metaDescription:
-      'Quickly calculate property cap rate from annual NOI and purchase price in PKR to compare unleveraged real estate yields.',
+      'Evaluate commercial shops, office floors, and plazas using annual NOI and property purchase price in PKR for institutional investment underwriting.',
     introDescription:
-      'Comparing a rented bungalow, an apartment unit, and a neighborhood retail shop becomes objective once financing is stripped away. To calculate property cap rate from annual NOI, enter yearly net operating income alongside total property purchase price. The resulting percentage reveals your annual unleveraged return, helping investors evaluate whether asking prices match expected cash yield across residential and commercial asset classes.',
+      'Commercial real estate buyers underwrite retail showrooms, office floors, and warehouses primarily on annual Net Operating Income rather than resale comps alone. Enter yearly NOI generated by tenant leases alongside asking price to measure unleveraged commercial yield. Checking commercial property cap rate quickly shows whether a plaza or retail unit offers an attractive spread over bank deposit returns.',
     howToUseSteps: [
       'Type yearly net rental earnings in rupees inside Net Operating Income (NOI in PKR).',
       'Enter full acquisition price or valuation inside Property Value / Purchase Price (PKR).',
@@ -798,19 +801,19 @@ export const realestateSeoFullMap: Record<string, RealestateCalculatorSeoEntry> 
     formulaExplanation:
       'Property capitalization rate expresses unleveraged yearly income performance as a percentage of purchase price, enabling apples-to-apples comparisons across plots, apartments, and commercial shops. Formula: Property Cap Rate (%) = [Net Operating Income (NOI in PKR) / Property Value (PKR)] × 100.',
     practicalExample:
-      'A 1-Kanal rented bungalow generating Net Operating Income (NOI in PKR) = 1,500,000 on Property Value / Purchase Price (PKR) = 25,000,000 returns a 6.00% Cap Rate.',
+      'Acquiring a main-boulevard retail showroom at Property Value / Purchase Price (PKR) = 40,000,000 generating annual Net Operating Income (NOI in PKR) = 3,600,000 delivers a 9.00% Cap Rate.',
     faqs: [
       {
-        q: 'How fast does a 6% cap rate pay back purchase cost from rent alone?',
-        a: 'Dividing 100 by 6 shows roughly 16.7 years of steady net rental income before counting any property appreciation.',
+        q: 'Why do commercial plazas and shops trade at higher cap rates than homes?',
+        a: 'Commercial leases prioritize steady income yield (often 7% to 10%), offsetting tenant turnover risk and specialized fit-out periods.',
       },
       {
-        q: 'Why do shops typically offer higher cap rates than houses?',
-        a: 'Retail leases prioritize immediate cash flow yield, whereas houses trade at higher prices driven by long-term land appreciation.',
+        q: 'How can commercial investors estimate fair building value from cap rate?',
+        a: 'Divide verified annual NOI by the district’s prevailing commercial cap rate (e.g., 3,600,000 ÷ 0.09 = 40,000,000).',
       },
       {
-        q: 'Does taking out a bank loan change a property’s cap rate?',
-        a: 'No, cap rate assumes an all-cash purchase; use cash-on-cash return to measure leveraged performance with financing.',
+        q: 'How do triple-net commercial leases affect annual NOI?',
+        a: 'Under net leases where tenants pay building upkeep, insurance, and taxes, commercial NOI stays much closer to gross rent.',
       },
     ],
   },

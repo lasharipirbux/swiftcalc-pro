@@ -249,7 +249,7 @@ export const electricalCategory: Category = {
           const np = Number(vals.np);
           const ns = Number(vals.ns);
           const vp = Number(vals.vp);
-          if (np <= 0) return { result: 'Primary turns must be > 0' };
+          if (np <= 0 || ns <= 0) return { result: 'Primary and secondary turns must be > 0' };
           const ratio = np / ns;
           const vs = vp * (ns / np);
           return {
@@ -403,7 +403,9 @@ export const electricalCategory: Category = {
           const kw = Number(vals.kw);
           const pf1 = Number(vals.pf1);
           const pf2 = Number(vals.pf2);
-          if (pf1 <= 0 || pf2 <= pf1) return { result: 'Invalid power factor inputs' };
+          if (pf1 <= 0 || pf1 > 1 || pf2 <= pf1 || pf2 > 1) {
+            return { result: 'Power factors must be between 0 and 1 (with Target > Initial)' };
+          }
           const theta1 = Math.acos(pf1);
           const theta2 = Math.acos(pf2);
           const kvar = kw * (Math.tan(theta1) - Math.tan(theta2));

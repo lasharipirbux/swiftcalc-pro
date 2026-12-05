@@ -2,6 +2,7 @@ import { SITE_NAME } from '../config/site';
 
 export interface EngineeringCalculatorSeoEntry {
   seoTitle: string;
+  h1?: string;
   metaDescription: string;
   introDescription: string;
   howToUseSteps: string[];
@@ -229,11 +230,12 @@ export const engineeringSeoFullMap: Record<string, EngineeringCalculatorSeoEntry
   },
 
   'eng-thermal-expansion': {
-    seoTitle: `How to Calculate Thermal Expansion of Metal | ${SITE_NAME}`,
+    seoTitle: `Thermal Expansion Gap Calculator (ΔL mm) | ${SITE_NAME}`,
+    h1: 'Pipe & Bridge Thermal Expansion Gap Calculator (ΔL)',
     metaDescription:
-      'Find out how to calculate thermal expansion of metal beams, rails, and pipes in meters and millimeters from length, coefficient, and ΔT.',
+      'Calculate thermal expansion gap ΔL in meters and millimeters for copper pipes, steel bridges, and long structural runs under temperature swings.',
     introDescription:
-      'Designing expansion joints for steel bridges, long industrial pipelines, or aluminum building facades depends on knowing how to calculate thermal expansion of metal across seasonal temperature swings. Enter original starting length in meters, the material’s linear coefficient (×10⁻⁶ / °C), and total temperature change in Celsius. Reading elongation in both meters and millimeters prevents structural warping and sheared fasteners during peak summer heat.',
+      'Sizing expansion joints, slip couplings, and bridge deck clearances requires knowing the exact change in length ΔL when long piping or structural spans warm up. Enter span length in meters, material expansion rate, and expected seasonal temperature delta in Celsius. Reading pure movement ΔL in meters and millimeters helps structural and MEP engineers prevent buckled pipes and sheared anchor bolts.',
     howToUseSteps: [
       'Enter starting span length in meters inside Original Length (meters).',
       'Type material linear expansion rate into Expansion Coefficient (×10⁻⁶ / °C).',
@@ -242,19 +244,19 @@ export const engineeringSeoFullMap: Record<string, EngineeringCalculatorSeoEntry
     formulaExplanation:
       'Solids expand proportionally to original length in meters (m), linear thermal expansion coefficient scaled by 10⁻⁶ per degree Celsius (°C⁻¹), and temperature delta (°C), yielding elongation ΔL in both meters (m) and millimeters (mm). Formula: ΔL = Original Length (m) × [Expansion Coefficient × 10⁻⁶] × Temperature Change (°C).',
     practicalExample:
-      'Heating an aluminum beam of Original Length (meters) = 12 with Expansion Coefficient (×10⁻⁶ / °C) = 23 across Temperature Change (°C) = 40 gives ΔL = 0.0110 meters (11.04 mm).',
+      'A hot-water copper riser measuring Original Length (meters) = 15 with Expansion Coefficient (×10⁻⁶ / °C) = 17 undergoing a Temperature Change (°C) = 60 expands by ΔL = 0.0153 meters (15.30 mm), requiring at least a 16 mm expansion joint clearance.',
     faqs: [
       {
-        q: 'What expansion coefficients apply to steel, copper, and aluminum?',
-        a: 'Typical handbook values are roughly 12 for carbon steel, 17 for copper, and 23 for aluminum (×10⁻⁶ / °C).',
+        q: 'How should MEP designers size expansion loops from ΔL?',
+        a: 'Once you know ΔL is 15.30 mm, leave extra movement tolerance in sliding hangers or bellows couplings so pipe stress stays safe.',
       },
       {
-        q: 'Why type 12 instead of 0.000012 for steel?',
-        a: 'The calculator applies the 10⁻⁶ multiplier automatically so standard reference numbers enter quickly without counting zeros.',
+        q: 'What expansion coefficients apply to copper, steel, and PVC piping?',
+        a: 'Copper runs near 17, carbon steel near 12, and rigid PVC plastic much higher around 50 to 80 (×10⁻⁶ / °C).',
       },
       {
-        q: 'Can negative temperature change model winter contraction?',
-        a: 'Yes, entering a negative ΔT returns negative elongation showing exact shrinkage in millimeters.',
+        q: 'Can negative temperature swings estimate winter contraction gaps?',
+        a: 'Yes—entering a negative °C change computes contraction in millimeters so cold-weather shrinkage is accounted for too.',
       },
     ],
   },
@@ -878,11 +880,12 @@ export const engineeringSeoFullMap: Record<string, EngineeringCalculatorSeoEntry
   },
 
   'eng-linear-thermal-expansion': {
-    seoTitle: `How to Calculate Final Thermal Expanded Length | ${SITE_NAME}`,
+    seoTitle: `Final Heated Metal Length Calculator | ${SITE_NAME}`,
+    h1: 'Linear Thermal Expansion & Final Length Calculator',
     metaDescription:
-      'See how to calculate final thermal expanded length in meters plus mm growth for heated metal bars, pipes, and steel rails.',
+      'Find both millimeter growth and exact Final Length in meters of heated metal shafts, CNC parts, and shrink-fit bushings at working temperature.',
     introDescription:
-      'Fabricating precision machinery drive shafts, welded railway sections, or hot-water copper risers requires knowing how to calculate final thermal expanded length before cutting mounting clearances. Enter the cold starting reference length in meters, material expansion coefficient (10⁻⁶ / °C), and total temperature change in Celsius. Reading both absolute millimeter elongation and expanded total bar length helps engineers size expansion gaps with confidence.',
+      'Machinists, toolmakers, and metrology labs need the exact total Final Length of a heated part—not only ΔL—when checking CNC fixture drift or interference shrink-fit clearances. Enter cold reference length in meters, linear thermal coefficient, and operating temperature rise in Celsius. Comparing starting dimension against total heated Final Length protects tight mechanical tolerances.',
     howToUseSteps: [
       'Type cold reference bar span in meters inside Initial Length (meters).',
       'Enter material expansion rate under Thermal Expansion Coeff (10⁻⁶ /°C).',
@@ -891,19 +894,19 @@ export const engineeringSeoFullMap: Record<string, EngineeringCalculatorSeoEntry
     formulaExplanation:
       'Linear solid bar expansion computes absolute elongation ΔL in millimeters (mm) and meters (m) from reference span in meters (m), scaled coefficient (×10⁻⁶ /°C), and temperature rise (°C), then sums ΔL onto initial span to report expanded Final Length (m). Formula: ΔL (m) = Initial Length × (Coeff × 10⁻⁶) × ΔT; Final Length = Initial Length + ΔL.',
     practicalExample:
-      'Heating a steel rail with Initial Length (meters) = 10, Thermal Expansion Coeff (10⁻⁶ /°C) = 12, and Temperature Change (°C) = 50 yields ΔL = 6.00 mm (0.00600 m) and Final Length: 10.0060 meters.',
+      'Heating a 2-meter aluminum fixture bar (Initial Length (meters) = 2, Thermal Expansion Coeff (10⁻⁶ /°C) = 23) by Temperature Change (°C) = 80 grows length by ΔL = 3.68 mm (0.00368 m) to a Final Length: 2.0037 meters.',
     faqs: [
       {
-        q: 'Why do steel bridges and railways build in expansion gaps?',
-        a: 'Small millimeter growth per section adds up across long spans and can buckle restrained metal during summer heat.',
+        q: 'Why do precision CNC shops specify part lengths at 20°C reference temperature?',
+        a: 'Long aluminum tooling grows noticeably as shop temperatures rise, so reporting Final Length helps machinists compensate cutting offsets.',
       },
       {
-        q: 'Does Final Length also calculate cold-weather shrinkage?',
-        a: 'Yes, entering a negative temperature change such as −25°C yields contracted final length below initial span.',
+        q: 'How is Final Length used when planning heated shrink-fit bearings?',
+        a: 'Heating an outer steel collar increases its expanded bore diameter proportionally until it slips cleanly over an ambient-temperature shaft.',
       },
       {
-        q: 'How does brass expansion compare against carbon steel?',
-        a: 'Brass expands roughly 19 × 10⁻⁶ /°C compared to carbon steel near 12 × 10⁻⁶ /°C, making them ideal for bimetallic thermostats.',
+        q: 'Which metal drifts more in Final Length under heat—aluminum or carbon steel?',
+        a: 'Aluminum (23 × 10⁻⁶ /°C) grows nearly twice as much per meter as carbon steel (12 × 10⁻⁶ /°C) for the same temperature rise.',
       },
     ],
   },

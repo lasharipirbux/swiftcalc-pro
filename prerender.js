@@ -5,6 +5,7 @@ import {
   HOME_POPULAR_CALCULATOR_IDS,
   getCategoryPopularCalculators,
   getRelatedCalculators,
+  getCompanionCalculator,
 } from './src/data/internalLinks';
 import { SITE_NAME, SITE_URL, SUPPORT_EMAIL } from './src/config/site';
 import { getCalculatorSlug } from './src/utils/slugs';
@@ -179,19 +180,6 @@ function main() {
   const allCalculators = getAllCalculators();
   const totalCalculators = allCalculators.length;
   const totalCategories = categories.length;
-  const introCategories = new Set([
-    'datetime',
-    'math',
-    'finance',
-    'business',
-    'health',
-    'electrical',
-    'engineering',
-    'realestate',
-    'cooking',
-    'statistics',
-    'tech',
-  ]);
 
   let generatedCount = 0;
 
@@ -521,7 +509,9 @@ function main() {
     const title = buildCalculatorTitle(calc);
     const description = buildCalculatorMetaDescription(calc);
     const seoContent = getCalculatorSeoContent(calc, catName);
+    const pageH1 = seoContent.h1 || calc.name;
     const related = getRelatedCalculators(calc, categories);
+    const companion = getCompanionCalculator(calc.id, allCalculators);
 
     const isPk = isPakistanSpecificCalculator(calc.id);
     const activeCurrency = isPk ? 'PKR' : 'USD';
@@ -549,12 +539,11 @@ function main() {
       })
       .join('\n');
 
-    const introHtml =
-      introCategories.has(calc.categoryId) && seoContent.intro
-        ? `<section class="space-y-2.5">
+    const introHtml = seoContent.intro
+      ? `<section class="space-y-2.5">
   <p class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">${escapeHtml(seoContent.intro)}</p>
 </section>`
-        : '';
+      : '';
 
     const stepsHtml = seoContent.howToUseSteps
       .map((step) => `<li class="pl-1">${escapeHtml(step)}</li>`)
@@ -602,8 +591,13 @@ function main() {
   </nav>
   <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
     <div class="mb-8">
-      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-2">${escapeHtml(calc.name)}</h1>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-2">${escapeHtml(pageH1)}</h1>
       <p class="text-sm text-slate-600 dark:text-slate-400 max-w-2xl">${escapeHtml(calc.description)}</p>
+      ${
+        companion
+          ? `<p class="mt-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400">Related calculator: <a href="${escapeAttr(getCalculatorSlug(companion))}" class="font-semibold text-emerald-600 dark:text-emerald-400 hover:text-purple-600 underline underline-offset-2">${escapeHtml(companion.name)}</a></p>`
+          : ''
+      }
       ${isPk ? '<p class="inline-block mt-2 px-2.5 py-0.5 rounded-md bg-emerald-50 text-xs font-medium text-emerald-700">Pakistan-specific calculator</p>' : ''}
     </div>
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">

@@ -2,6 +2,7 @@ import { SITE_NAME } from '../config/site';
 
 export interface HealthCalculatorSeoEntry {
   seoTitle: string;
+  h1?: string;
   metaDescription: string;
   introDescription: string;
   howToUseSteps: string[];
@@ -46,11 +47,12 @@ export const healthSeoFullMap: Record<string, HealthCalculatorSeoEntry> = {
   },
 
   'health-water-calc': {
-    seoTitle: `How Much Water to Drink Daily by Weight | ${SITE_NAME}`,
+    seoTitle: `Daily Water Intake in Liters & Oz | ${SITE_NAME}`,
+    h1: 'Everyday Daily Water Intake Calculator (Liters & Oz)',
     metaDescription:
-      'Find out how much water to drink daily by weight and exercise habits, shown clearly in both liters and fluid ounces.',
+      'Check how many liters and fluid ounces of water to drink each day based on your body weight and daily lifestyle activity.',
     introDescription:
-      'Staying properly hydrated supports energy levels, digestion, and workout recovery, making it helpful to know how much water to drink daily by weight. Enter your current body mass in kilograms and pick whether your typical day is sedentary, moderately active, or intensely athletic. The calculator converts your fluid requirements into both liters and fluid ounces so you can pace water intake steadily from morning until evening.',
+      'Staying hydrated during desk work, commuting, and routine errands is easier when you translate body weight into familiar bottles and fluid ounces. Enter your weight in kilograms and choose sedentary, moderate, or active daily habits. Getting your daily water guideline in both liters and US fluid ounces helps you build steady morning-to-evening sipping habits.',
     howToUseSteps: [
       'Enter your body mass inside the Weight (kg) field.',
       'Select Light / Sedentary, Moderate Exercise, or High / Athlete in Activity Level.',
@@ -59,19 +61,19 @@ export const healthSeoFullMap: Record<string, HealthCalculatorSeoEntry> = {
     formulaExplanation:
       'Baseline hydration scales roughly at 35 milliliters per kilogram of body weight to support kidney filtration, thermoregulation, and cellular metabolism, then steps up 15% for moderate workouts or 30% for intense athletic sweat loss. Formula: Daily Water (Liters) = (Weight in kg × 35 ml × Activity Factor) / 1000, where Activity Factor is 1.0 (Light), 1.15 (Moderate), or 1.30 (High).',
     practicalExample:
-      'A person with Weight (kg) = 70 selecting Activity Level = Moderate Exercise computes (70 × 35 × 1.15) / 1000 = 2.82 Liters (95 fl oz) per day.',
+      'An office worker with Weight (kg) = 62 selecting Activity Level = Light / Sedentary computes (62 × 35 × 1.0) / 1000 = 2.17 Liters (73 fl oz) spread evenly across the day.',
     faqs: [
       {
-        q: 'Do herbal tea, broth, and watery fruits count toward hydration?',
-        a: 'Plain water is best, though unsweetened teas, milk, soups, and moisture-rich fruits contribute meaningfully to total daily fluids.',
+        q: 'How many 16.9 fl oz water bottles equal 2.17 liters?',
+        a: 'Divide 73 fluid ounces by 16.9 to see that 2.17 liters equals roughly four to four-and-a-half standard half-liter bottles daily.',
       },
       {
-        q: 'Should outdoor workouts in hot weather raise fluid intake?',
-        a: 'Yes, heat and heavy sweating increase fluid loss, so sipping extra water and electrolytes during summer training helps prevent dehydration.',
+        q: 'Do tea, soup, and watery fruits help meet everyday fluid needs?',
+        a: 'Plain water is ideal, though herbal teas, milk, broths, and high-water fruits like watermelon still contribute to daily fluids.',
       },
       {
-        q: 'Is spacing water across the day better than drinking huge amounts at once?',
-        a: 'Steady sipping throughout waking hours allows better absorption than drinking large volumes in a short window.',
+        q: 'Why is steady sipping better than chugging large amounts at night?',
+        a: 'Small sips every hour keep digestion comfortable and prevent late-night bathroom trips from disrupting sleep.',
       },
     ],
     medicalDisclaimer:
@@ -871,11 +873,12 @@ export const healthSeoFullMap: Record<string, HealthCalculatorSeoEntry> = {
   },
 
   'health-water-target': {
-    seoTitle: `How to Calculate Daily Water Intake Target | ${SITE_NAME}`,
+    seoTitle: `Athlete Hydration Target (ml/kg) | ${SITE_NAME}`,
+    h1: 'Athlete & Fitness Water Intake Target Calculator (ml/kg)',
     metaDescription:
-      'Find out how to calculate daily water intake target in liters and milliliters using weight-based ml/kg hydration multipliers.',
+      'Set precision ml/kg hydration targets in liters and milliliters for gym training, endurance athletes, and heavy sweat-loss workouts.',
     introDescription:
-      'Athletes and busy professionals tracking exact fluid goals in milliliters rely on knowing how to calculate daily water intake target by body weight and daily exercise tier. Enter your weight in kilograms and choose Sedentary (35 ml/kg), Moderate Exercise (40 ml/kg), or Heavy Exercise (50 ml/kg). Seeing both exact milliliters and liters helps match hydration closely to gym sweat loss.',
+      'Runners, strength athletes, and outdoor workers need higher milliliter-per-kilogram hydration allowances than sedentary adults to replace heavy workout sweat loss. Enter body weight in kilograms and choose between 35 ml/kg, 40 ml/kg, or 50 ml/kg athletic tiers. Seeing exact milliliter targets alongside liters helps you schedule pre-workout and post-workout bottle refills cleanly.',
     howToUseSteps: [
       'Enter your weight in kilograms inside Body Weight (kg).',
       'Pick Sedentary (Low), Moderate Exercise, or Heavy Exercise / Athlete in Activity Level.',
@@ -884,19 +887,19 @@ export const healthSeoFullMap: Record<string, HealthCalculatorSeoEntry> = {
     formulaExplanation:
       'Weight-tiered hydration plans assign 35 ml of water per kilogram for sedentary days, 40 ml/kg for moderate gym routines, and 50 ml/kg for heavy athletic sweating to replenish fluids cleanly. Formula: Daily Water (ml) = Body Weight (kg) × Multiplier (35 Low / 40 Moderate / 50 Heavy); Liters = ml / 1000.',
     practicalExample:
-      'An athlete with Body Weight (kg) = 80 selecting Activity Level = Heavy Exercise / Athlete multiplies 80 × 50 = 4,000 ml, yielding 4.00 Liters (4000 ml) / day.',
+      'A marathon runner with Body Weight (kg) = 75 selecting Activity Level = Heavy Exercise / Athlete multiplies 75 × 50 = 3,750 ml, yielding 3.75 Liters (3,750 ml) / day.',
     faqs: [
       {
-        q: 'How many 250 ml glasses equal a 3-liter water target?',
-        a: 'Three liters (3,000 ml) equal 12 standard 250 ml glasses spaced evenly between morning and evening.',
+        q: 'Why does the athletic tier jump to 50 ml per kilogram?',
+        a: 'Endurance sessions and humid training sweat out significant water, so 50 ml/kg helps restore plasma volume and prevent muscle cramps.',
       },
       {
-        q: 'How can you tell quickly if daily hydration is on track?',
-        a: 'Pale straw-colored urine usually signals good hydration, while dark yellow suggests drinking more water.',
+        q: 'How many 750 ml sports shakers cover a 3,750 ml workout target?',
+        a: 'Five 750 ml gym shakers—spaced before, during, and after training—deliver exactly 3,750 milliliters.',
       },
       {
-        q: 'Can drinking excessive plain water very rapidly be harmful?',
-        a: 'Yes, forcing huge volumes in under an hour without electrolytes can dilute blood sodium, so drink steadily.',
+        q: 'Should athletes pair heavy water intake with electrolytes?',
+        a: 'Yes, during multi-hour sweating in hot weather, adding sodium and potassium prevents drinking excess plain water from diluting blood electrolytes.',
       },
     ],
     medicalDisclaimer:

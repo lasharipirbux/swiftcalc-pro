@@ -19,11 +19,11 @@ export const automotiveCategory: Category = {
         calculate: (vals) => {
           const dist = Number(vals.distance);
           const fuel = Number(vals.fuel);
-          if (fuel <= 0) return { result: 'Fuel consumed must be > 0' };
+          if (fuel <= 0 || dist < 0) return { result: 'Fuel must be > 0 and distance ≥ 0' };
           const kmPerL = dist / fuel;
           return {
             result: `${kmPerL.toFixed(2)} km/L`,
-            secondaryResult: `Efficiency: ${(100 / kmPerL).toFixed(2)} L / 100km`,
+            secondaryResult: kmPerL > 0 ? `Efficiency: ${(100 / kmPerL).toFixed(2)} L / 100km` : 'Efficiency: Enter distance > 0',
             formula: 'Mileage (km/L) = Distance Traveled / Fuel Consumed'
           };
         }

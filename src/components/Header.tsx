@@ -133,9 +133,12 @@ export const Header: React.FC<HeaderProps> = ({
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2 sm:gap-4">
         
         {/* Brand Logo & Short Title / Tagline */}
-        <div
+        <a
+          href="/"
           className={`${isMobileSearchOpen ? 'hidden sm:flex' : 'flex'} items-center gap-2 sm:gap-3 shrink-0 cursor-pointer`}
-          onClick={() => {
+          onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
             if (onLogoClick) onLogoClick();
             else window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
@@ -149,7 +152,7 @@ export const Header: React.FC<HeaderProps> = ({
               {totalCount} Professional Calculators
             </p>
           </div>
-        </div>
+        </a>
 
         {/* Search Box + Live Dropdown (Desktop inline; Mobile expands full-width when search icon tapped) */}
         {!hideSearch && (

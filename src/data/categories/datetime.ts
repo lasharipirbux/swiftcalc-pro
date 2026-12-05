@@ -121,7 +121,11 @@ export const datetimeCategory: Category = {
           const base = new Date(String(vals.base));
           const d = Number(vals.days);
           if (isNaN(base.getTime())) return { result: 'Invalid Base Date' };
+          if (!Number.isFinite(d) || Math.abs(d) > 1000000) {
+            return { result: 'Enter a number of days up to 1,000,000' };
+          }
           const target = new Date(base.getTime() + (vals.op === 'add' ? 1 : -1) * d * 24 * 60 * 60 * 1000);
+          if (isNaN(target.getTime())) return { result: 'Resulting date is out of range' };
           return {
             result: target.toDateString(),
             secondaryResult: `Target Date: ${target.toISOString().split('T')[0]}`,
@@ -143,6 +147,9 @@ export const datetimeCategory: Category = {
           let end = new Date(String(vals.end));
           if (isNaN(curr.getTime()) || isNaN(end.getTime())) return { result: 'Invalid Date format' };
           if (curr > end) [curr, end] = [end, curr];
+          if ((end.getTime() - curr.getTime()) / 86400000 > 100000) {
+            return { result: 'Date range cannot exceed 100,000 days' };
+          }
           let workingDays = 0;
           let totalDays = 0;
           while (curr <= end) {
@@ -349,8 +356,8 @@ export const datetimeCategory: Category = {
           }
           if (isNaN(curr.getTime())) return { result: 'Invalid Start Date' };
           const rawDays = Number(vals.businessDays ?? 0);
-          if (!Number.isFinite(rawDays) || rawDays < 0) {
-            return { result: 'Business days must be 0 or greater' };
+          if (!Number.isFinite(rawDays) || rawDays < 0 || rawDays > 100000) {
+            return { result: 'Business days must be between 0 and 100,000' };
           }
           const daysToAdd = Math.floor(rawDays);
           let added = 0;

@@ -550,6 +550,7 @@ export const educationCategory: Category = {
           const ec = Number(vals.earnedCredits);
           const nx = Number(vals.nextGpa);
           const nc = Number(vals.nextCredits);
+          if (ec + nc <= 0) return { result: 'Total credits must be greater than 0' };
           const newCgpa = ((cur * ec) + (nx * nc)) / (ec + nc);
           const diff = newCgpa - cur;
           return {

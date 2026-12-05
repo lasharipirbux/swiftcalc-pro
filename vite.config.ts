@@ -90,6 +90,7 @@ export default defineConfig(() => {
             if (!cleanSiteUrl) return out;
             return out
               .replace('<meta property="og:url" content="/" />', `<meta property="og:url" content="${cleanSiteUrl}/" />`)
+              .replaceAll('content="/pwa-512x512.png"', `content="${cleanSiteUrl}/pwa-512x512.png"`)
               .replaceAll('"@id": "/#', `"@id": "${cleanSiteUrl}/#`)
               .replaceAll('"url": "/"', `"url": "${cleanSiteUrl}/"`)
               .replaceAll('"target": "/?q=', `"target": "${cleanSiteUrl}/?q=`);

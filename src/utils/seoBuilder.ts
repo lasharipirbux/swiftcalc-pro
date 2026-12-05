@@ -17,6 +17,7 @@ import { formatCalculatorResult } from './formatResult';
 import { safeCalculate } from './safeCalculate';
 
 interface StructuredCalculatorSeo {
+  h1?: string;
   intro: string;
   howToUseSteps: string[];
   formulaExplanation: string;
@@ -205,6 +206,7 @@ export function getCalculatorSeoContent(
   if (calculator.categoryId === 'math' && mathSeoFullMap[calculator.id]) {
     const m = mathSeoFullMap[calculator.id];
     return {
+      h1: m.h1,
       intro: m.introDescription,
       howToUseSteps: m.howToUseSteps,
       formulaExplanation: m.formulaExplanation,
@@ -216,6 +218,7 @@ export function getCalculatorSeoContent(
   if (calculator.categoryId === 'finance' && financeSeoFullMap[calculator.id]) {
     const fin = financeSeoFullMap[calculator.id];
     return {
+      h1: fin.h1,
       intro: fin.introDescription,
       howToUseSteps: fin.howToUseSteps,
       formulaExplanation: fin.formulaExplanation,
@@ -227,6 +230,7 @@ export function getCalculatorSeoContent(
   if (calculator.categoryId === 'business' && businessSeoFullMap[calculator.id]) {
     const biz = businessSeoFullMap[calculator.id];
     return {
+      h1: biz.h1,
       intro: biz.introDescription,
       howToUseSteps: biz.howToUseSteps,
       formulaExplanation: biz.formulaExplanation,
@@ -249,6 +253,7 @@ export function getCalculatorSeoContent(
   if (calculator.categoryId === 'health' && healthSeoFullMap[calculator.id]) {
     const h = healthSeoFullMap[calculator.id];
     return {
+      h1: h.h1,
       intro: h.introDescription,
       howToUseSteps: h.howToUseSteps,
       formulaExplanation: h.formulaExplanation,
@@ -261,6 +266,7 @@ export function getCalculatorSeoContent(
   if (calculator.categoryId === 'electrical' && electricalSeoFullMap[calculator.id]) {
     const el = electricalSeoFullMap[calculator.id];
     return {
+      h1: el.h1,
       intro: el.introDescription,
       howToUseSteps: el.howToUseSteps,
       formulaExplanation: el.formulaExplanation,
@@ -273,7 +279,8 @@ export function getCalculatorSeoContent(
   if (calculator.categoryId === 'education' && educationSeoFullMap[calculator.id]) {
     const ed = educationSeoFullMap[calculator.id];
     return {
-      intro: '',
+      h1: ed.h1,
+      intro: ed.introDescription || '',
       howToUseSteps: ed.howToUseSteps,
       formulaExplanation: ed.formulaExplanation,
       practicalExample: ed.practicalExample,
@@ -284,6 +291,7 @@ export function getCalculatorSeoContent(
   if (calculator.categoryId === 'engineering' && engineeringSeoFullMap[calculator.id]) {
     const eng = engineeringSeoFullMap[calculator.id];
     return {
+      h1: eng.h1,
       intro: eng.introDescription,
       howToUseSteps: eng.howToUseSteps,
       formulaExplanation: eng.formulaExplanation,
@@ -295,6 +303,7 @@ export function getCalculatorSeoContent(
   if (calculator.categoryId === 'realestate' && realestateSeoFullMap[calculator.id]) {
     const re = realestateSeoFullMap[calculator.id];
     return {
+      h1: re.h1,
       intro: re.introDescription,
       howToUseSteps: re.howToUseSteps,
       formulaExplanation: re.formulaExplanation,
@@ -306,7 +315,8 @@ export function getCalculatorSeoContent(
   if (calculator.categoryId === 'automotive' && automotiveSeoFullMap[calculator.id]) {
     const au = automotiveSeoFullMap[calculator.id];
     return {
-      intro: '',
+      h1: au.h1,
+      intro: au.introDescription || '',
       howToUseSteps: au.howToUseSteps,
       formulaExplanation: au.formulaExplanation,
       practicalExample: au.practicalExample,

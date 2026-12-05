@@ -2,6 +2,7 @@ import { SITE_NAME } from '../config/site';
 
 export interface MathCalculatorSeoEntry {
   seoTitle: string;
+  h1?: string;
   metaDescription: string;
   introDescription: string;
   howToUseSteps: string[];
@@ -76,11 +77,12 @@ export const mathSeoFullMap: Record<string, MathCalculatorSeoEntry> = {
   },
 
   'fraction-calc': {
-    seoTitle: `Add Subtract Multiply and Divide Fractions | ${SITE_NAME}`,
+    seoTitle: `Everyday Fraction Calculator (+ - × ÷) | ${SITE_NAME}`,
+    h1: 'Everyday Fraction & Decimal Calculator',
     metaDescription:
-      'Learn how to add subtract multiply and divide fractions with automatic lowest-terms simplification and decimal conversion.',
+      'Add, subtract, multiply, or divide fractions for recipes, woodworking, and quick everyday math with instant lowest-terms and decimal output.',
     introDescription:
-      'Cooking recipes, carpentry measurements, and algebra assignments often require you to add subtract multiply and divide fractions cleanly without making common-denominator mistakes. Enter the numerator and denominator for both fractions, pick your arithmetic operator, and inspect both the reduced fraction and its four-decimal equivalent. Every answer is automatically divided by its greatest common divisor so results always appear in crisp, lowest integer terms.',
+      'Kitchen scaling, woodworking tape measurements, and quick everyday ratios become effortless when two fractions simplify cleanly alongside their decimal equivalent. Enter both numerators and denominators, choose +, -, *, or /, and grab the reduced fraction plus four-decimal readout right away for measuring cups, ruler inches, or quick household estimates.',
     howToUseSteps: [
       'Fill in Numerator 1 and Denominator 1 to define your left-hand fraction (remember Denominator 1 cannot be zero).',
       'Pick +, -, *, or / in the Operation dropdown to combine the two fractions.',
@@ -90,19 +92,19 @@ export const mathSeoFullMap: Record<string, MathCalculatorSeoEntry> = {
     formulaExplanation:
       'Addition and subtraction scale both fractions to a common denominator (d₁ × d₂) before combining numerators, whereas multiplication multiplies straight across and division multiplies by the reciprocal of the second fraction. Both numerator and denominator are then divided by their Greatest Common Divisor (GCD) to reduce the answer to simplest form. Formula: a/b ± c/d = (ad ± bc)/(bd); (a/b) × (c/d) = (ac)/(bd); (a/b) ÷ (c/d) = (ad)/(bc).',
     practicalExample:
-      'With Numerator 1 = 1, Denominator 1 = 2, Operation = +, Numerator 2 = 1, and Denominator 2 = 4, common-denominator math produces 6/8, which simplifies via GCD(6, 8) = 2 to 3/4 (Decimal: 0.7500).',
+      'Combining 3/4 cup and 1/8 cup (Numerator 1 = 3, Denominator 1 = 4, Operation = +, Numerator 2 = 1, Denominator 2 = 8) produces 7/8 (Decimal: 0.8750).',
     faqs: [
       {
-        q: 'How are fraction answers simplified automatically?',
-        a: 'The calculator divides both the resulting numerator and denominator by their greatest common divisor until no common factor remains.',
+        q: 'How is the decimal readout useful alongside a reduced fraction?',
+        a: 'Showing 0.8750 beneath 7/8 lets carpenters switch easily between imperial ruler ticks and digital calipers.',
       },
       {
-        q: 'Can I use improper fractions like 7/4 or 9/5?',
-        a: 'Yes, improper fractions compute cleanly and stay formatted in reduced improper fraction form alongside a decimal readout.',
+        q: 'Can I scale baking measurements by multiplying improper fractions like 5/2?',
+        a: 'Yes—enter any improper fraction directly to get the reduced fraction and decimal multiplier immediately.',
       },
       {
-        q: 'Why can a denominator never be set to zero?',
-        a: 'Division by zero is undefined in mathematics, so every valid fraction needs a non-zero bottom number.',
+        q: 'Why does entering zero in either denominator stop the calculation?',
+        a: 'Division by zero has no valid numerical value, so non-zero bottom denominators keep every fraction mathematically sound.',
       },
     ],
   },
@@ -844,11 +846,12 @@ export const mathSeoFullMap: Record<string, MathCalculatorSeoEntry> = {
   },
 
   'math-fraction-arithmetic': {
-    seoTitle: `Simplify and Calculate Fraction Operations | ${SITE_NAME}`,
+    seoTitle: `Step-by-Step Fraction Arithmetic | ${SITE_NAME}`,
+    h1: 'Fraction Arithmetic With Unsimplified Steps',
     metaDescription:
-      'Learn how to simplify and calculate fraction operations (+, -, ×, ÷) while inspecting both the unsimplified and final reduced ratios.',
+      'Verify school fraction homework step by step—view both the unsimplified common-denominator ratio and the GCD-reduced simplified fraction.',
     introDescription:
-      'Students checking step-by-step math homework often want to simplify and calculate fraction operations while still seeing the intermediate unsimplified fraction before reduction. Enter both fractions and select addition, subtraction, multiplication, or division. The result banner shows your simplified lowest-terms ratio and decimal value, while the line underneath displays the unsimplified common-denominator ratio so you can verify your hand calculations and spot sign mistakes quickly.',
+      'Students checking algebra worksheets need more than a final answer—seeing the unsimplified intermediate fraction proves your cross-multiplication step was right before dividing out common factors. Enter both fractions and pick Addition (+), Subtraction (-), Multiplication (×), or Division (÷) to inspect the raw unsimplified ratio right below the final GCD-reduced answer.',
     howToUseSteps: [
       'Enter your first fraction using Fraction 1 Numerator and Fraction 1 Denominator (avoiding zero denominators).',
       'Select Addition (+), Subtraction (-), Multiplication (×), or Division (÷) from the Operation list.',
@@ -858,19 +861,19 @@ export const mathSeoFullMap: Record<string, MathCalculatorSeoEntry> = {
     formulaExplanation:
       'Addition and subtraction scale fractions across a common denominator d₁ × d₂, multiplication multiplies numerators and denominators directly, and division cross-multiplies by inverting the second fraction. Dividing both raw terms by their Greatest Common Divisor reduces the final answer while retaining the intermediate ratio for reference. Formula: a/b op c/d → Raw (resN/resD) ÷ GCD(|resN|, |resD|) = Simplified Fraction.',
     practicalExample:
-      'Computing Fraction 1 (1/2) with Addition (+) and Fraction 2 (1/4) forms Unsimplified: 6/8 and reduces by GCD(6, 8) = 2 to output 3/4 (0.7500).',
+      'Adding Fraction 1 (2/3) and Fraction 2 (1/6) with Operation = Addition (+) produces Unsimplified: 15/18, which reduces via GCD(15, 18) = 3 to 5/6 (0.8333).',
     faqs: [
       {
-        q: 'Why does the output show the unsimplified fraction underneath?',
-        a: 'Seeing the unsimplified step like 6/8 lets you check your cross-multiplication before reducing to 3/4.',
+        q: 'How does showing Unsimplified: 15/18 help verify math homework?',
+        a: 'It confirms your cross-multiplication step (2×6 + 1×3 over 3×6) matched 15/18 before you divided top and bottom by 3.',
       },
       {
-        q: 'What happens if fraction subtraction yields a negative value?',
-        a: 'When the second fraction is larger than the first, the reduced numerator keeps a negative sign such as -1/4.',
+        q: 'What if subtracting a larger fraction yields a negative numerator?',
+        a: 'Negative numerators stay intact across both the unsimplified ratio and reduced answer—for example, 1/6 − 2/3 gives -3/6 simplified to -1/2.',
       },
       {
-        q: 'What if I try dividing by a fraction whose numerator is 0?',
-        a: 'Dividing by 0/4 means dividing by zero, which triggers a safe error message instead of an invalid ratio.',
+        q: 'What happens if I select Division (÷) when Fraction 2 Numerator is zero?',
+        a: 'Inverting 0/n puts zero in the denominator, so the calculator safely blocks division by zero instead of printing a broken ratio.',
       },
     ],
   },

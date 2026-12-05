@@ -2,7 +2,9 @@ import { SITE_NAME } from '../config/site';
 
 export interface EducationCalculatorSeoEntry {
   seoTitle: string;
+  h1?: string;
   metaDescription: string;
+  introDescription?: string;
   howToUseSteps: string[];
   formulaExplanation: string;
   practicalExample: string;
@@ -184,9 +186,12 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-final-exam-marks': {
-    seoTitle: `Final Exam Marks Needed Calculator | ${SITE_NAME}`,
+    seoTitle: `Final Marks Needed From Completed % | ${SITE_NAME}`,
+    h1: 'Marks Needed in Final Exam (By Completed Coursework %)',
     metaDescription:
-      'Find the exact percentage you must score on your upcoming final exam to hit your goal using our free Marks Needed in Final Exam Calculator.',
+      'Find the final exam score you need by entering your current average and the percentage of syllabus coursework already graded so far.',
+    introDescription:
+      'When your university LMS shows your running semester average and total weight already graded (such as 70% completed across labs and midterms), you do not need to calculate remaining exam percentage by hand. Enter your standing grade, completed syllabus weight, and goal overall grade to reveal the exact final exam marks needed.',
     howToUseSteps: [
       'Type your standing percentage before finals into Current Grade / Marks (%).',
       'Enter the combined syllabus percentage already graded inside Current Weight Completed (%).',
@@ -195,19 +200,19 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
     formulaExplanation:
       'Course grades blend your weighted pre-final coursework with the remaining final exam weight (100% minus completed weight). Isolating the final exam variable solves directly for the paper score needed to hit your target. Formula: Required Final % = [Target Overall Grade − (Current Grade × Current Weight)] / (1 − Current Weight).',
     practicalExample:
-      'With Current Grade / Marks (%) = 78, Current Weight Completed (%) = 60, and Target Overall Grade (%) = 85 (leaving 40% final weight), you need 95.5% on Final Exam.',
+      'With Current Grade / Marks (%) = 74 across Current Weight Completed (%) = 70 of the semester (leaving Final Exam Weight: 30%), hitting Target Overall Grade (%) = 80 requires 94.0% on Final Exam.',
     faqs: [
       {
-        q: 'What if Required Final % exceeds 100%?',
-        a: 'A number above 100% indicates your chosen Target Overall Grade (%) is unreachable without extra credit given the remaining final exam weight.',
+        q: 'Where do I find Current Weight Completed (%) in my college portal?',
+        a: 'Add the syllabus weights of every quiz, lab, assignment, and midterm already graded before finals—such as 10% + 20% + 40% = 70%.',
       },
       {
-        q: 'Why cannot Current Weight Completed (%) equal 100%?',
-        a: 'If 100% of coursework is already graded, zero weight remains for any final exam to alter your grade.',
+        q: 'What if the required score comes out above 100% on the final?',
+        a: 'That warns your goal exceeds the mathematical ceiling for the remaining 30% final weight unless bonus points or curving apply.',
       },
       {
-        q: 'Can Current Grade / Marks (%) reflect multiple assignments averaged together?',
-        a: 'Yes—use your current portal gradebook average covering all quizzes, labs, and midterms graded so far.',
+        q: 'Why can Current Weight Completed (%) not equal 100%?',
+        a: 'If 100% of coursework is already graded, zero weight remains for any final exam to move your semester average.',
       },
     ],
   },
@@ -757,9 +762,12 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
   },
 
   'edu-final-exam-weight': {
-    seoTitle: `Final Exam Required Score Calculator | ${SITE_NAME}`,
+    seoTitle: `Required Final Score by Exam Weight | ${SITE_NAME}`,
+    h1: 'Final Exam Required Score (By Syllabus Weight %)',
     metaDescription:
-      'Determine the minimum final exam percentage required based on final syllabus weight with our free Final Exam Required Score Calculator.',
+      'Calculate your required final exam percentage directly from your syllabus Final Exam Weight %, current course score, and target semester grade.',
+    introDescription:
+      'When your course syllabus states directly that the final exam is worth 35%, 40%, or 50% of your grade, planning finals week is easiest by working straight from that final weight. Enter your desired overall course grade, current pre-final average, and the syllabus Final Exam Weight (%) to compute the score you need on exam day.',
     howToUseSteps: [
       'Set your desired final semester score inside Target Overall Grade (%).',
       'Enter your standing coursework percentage in Current Course Grade (%).',
@@ -768,19 +776,19 @@ export const educationSeoFullMap: Record<string, EducationCalculatorSeoEntry> = 
     formulaExplanation:
       'Knowing how heavily the final exam counts toward the syllabus lets you isolate its contribution by subtracting your weighted pre-final marks from your goal grade. Formula: Required Final Score = [Target Overall Grade − (Current Course Grade × (1 − Final Exam Weight))] / Final Exam Weight.',
     practicalExample:
-      'Aiming for Target Overall Grade (%) = 85 with Current Course Grade (%) = 80 and Final Exam Weight (%) = 30 yields [85 − (80 × 0.70)] / 0.30 = 96.7% Required on Final.',
+      'Aiming for Target Overall Grade (%) = 76 with Current Course Grade (%) = 70 and Final Exam Weight (%) = 40 calculates [76 − (70 × 0.60)] / 0.40 = 85.0% Required on Final.',
     faqs: [
       {
-        q: 'Why does a 30% Final Exam Weight (%) require 96.7% just to rise from 80% to 85%?',
-        a: 'Because 70% of your grade is already set at 80%, the remaining 30% paper must supply all 5 extra overall percentage points.',
+        q: 'Why does a 40% final exam let a 70% student reach 76% with an 85% score?',
+        a: 'Because a heavy 40% final carries strong influence, scoring 15 points above your 70% average lifts the whole course average by 6 full points.',
       },
       {
-        q: 'What happens if Target Overall Grade (%) is lower than Current Course Grade (%)?',
-        a: 'The formula calculates the lowest safety score you can get on the final without slipping below your target grade.',
+        q: 'What if Target Overall Grade (%) is lower than my current pre-final grade?',
+        a: 'The tool shows the minimum buffer score you need on the final so you keep your passing or letter-grade floor without slipping.',
       },
       {
-        q: 'Can Final Exam Weight (%) be entered as 0?',
-        a: 'No—if a course has no final exam (0% weight), your Current Course Grade (%) is already final.',
+        q: 'Can I test different syllabus weights like 25%, 40%, or 50% back to back?',
+        a: 'Yes—change Final Exam Weight (%) anytime to see how higher-stakes exams give more room to raise your overall course grade.',
       },
     ],
   },

@@ -2,6 +2,7 @@ import { SITE_NAME } from '../config/site';
 
 export interface BusinessCalculatorSeoEntry {
   seoTitle: string;
+  h1?: string;
   metaDescription: string;
   introDescription: string;
   howToUseSteps: string[];
@@ -261,11 +262,12 @@ export const businessSeoFullMap: Record<string, BusinessCalculatorSeoEntry> = {
   },
 
   'business-profit-margin-calc': {
-    seoTitle: `How to Calculate Gross Profit Margin Online | ${SITE_NAME}`,
+    seoTitle: `Company P&L Gross Margin Calculator | ${SITE_NAME}`,
+    h1: 'Company Gross Profit Margin Calculator (P&L)',
     metaDescription:
-      'Discover how to calculate gross profit margin online from total sales revenue and cost of goods sold for sharper pricing.',
+      'Evaluate company-wide gross profit margin from quarterly sales revenue and COGS to benchmark wholesale operations and protect overhead coverage.',
     introDescription:
-      'Understanding how much of every sales dollar remains after direct merchandise costs starts with learning how to calculate gross profit margin online. Enter total sales revenue alongside Cost of Goods Sold (COGS) to inspect both your gross profit figure and percentage margin side by side. Monitoring margin shifts quarterly helps merchants catch rising supplier prices or excessive discounting before cash reserves shrink.',
+      'Reviewing quarterly or annual company income statements starts with knowing how much top-line revenue survives direct wholesale or manufacturing outlays. Enter total business revenue alongside aggregate Cost of Goods Sold (COGS) to check gross profit dollars and overall company margin. Monitoring quarterly P&L margin trends helps owners confirm there is enough gross room left to pay rent, payroll, and marketing.',
     howToUseSteps: [
       'Type gross sales proceeds into the Total Revenue (PKR) box.',
       'Enter direct inventory or production outlays in Cost of Goods Sold - COGS (PKR).',
@@ -274,19 +276,19 @@ export const businessSeoFullMap: Record<string, BusinessCalculatorSeoEntry> = {
     formulaExplanation:
       'Gross profit margin measures what percentage of every sales rupee survives direct product costs to fund rent, salaries, marketing, and net profit. Formula: Margin (%) = [(Total Revenue − COGS) / Total Revenue] × 100, where Gross Profit equals Total Revenue minus COGS.',
     practicalExample:
-      'Generating Total Revenue (PKR) = 500,000 with Cost of Goods Sold - COGS (PKR) = 300,000 produces Gross Profit: PKR 200,000 and a 40.00% Profit Margin.',
+      'A wholesale distributor closing quarterly Total Revenue (PKR) = 1,200,000 with Cost of Goods Sold - COGS (PKR) = 840,000 retains Gross Profit: PKR 360,000 at a 30.00% Profit Margin.',
     faqs: [
       {
-        q: 'Should store rent and ad spend go into cost of goods sold?',
-        a: 'No, COGS covers direct product and manufacturing costs only, while rent and ads belong in net profit.',
+        q: 'Which business bills stay outside COGS on a quarterly P&L?',
+        a: 'Office rent, salaried payroll, software subscriptions, and paid advertising belong below the gross profit line inside operating overhead.',
       },
       {
-        q: 'What gross profit margin range is typical for retail?',
-        a: 'Groceries often operate at 15% to 25%, whereas apparel, beauty, and software frequently reach 50% or higher.',
+        q: 'What gross profit margin range do wholesale and distribution companies target?',
+        a: 'High-volume wholesale distributors often run at 18% to 32% gross margin, while software and specialized B2B services can exceed 65%.',
       },
       {
-        q: 'Why is gross margin always below 100% when COGS is positive?',
-        a: 'Because direct product costs take a share of revenue, profit can never equal the full selling price.',
+        q: 'How does tracking quarterly gross margin protect business cash flow?',
+        a: 'Catching supplier price hikes or silent freight increases early prevents overhead bills from outgrowing remaining gross profit.',
       },
     ],
   },
@@ -571,11 +573,12 @@ export const businessSeoFullMap: Record<string, BusinessCalculatorSeoEntry> = {
   },
 
   'biz-ltv': {
-    seoTitle: `How to Calculate Customer Lifetime Value LTV | ${SITE_NAME}`,
+    seoTitle: `SaaS LTV Calculator: Subscriber Value | ${SITE_NAME}`,
+    h1: 'SaaS & Subscription Lifetime Value (LTV) Calculator',
     metaDescription:
-      'Learn how to calculate customer lifetime value LTV from average purchase size, annual buying frequency, and retention lifespan.',
+      'Calculate SaaS customer lifetime value (LTV) from ARPU, billing frequency, and subscriber retention years to set sustainable ad-bid and CAC limits.',
     introDescription:
-      'Subscription brands and repeat-order stores set smarter growth budgets when they know how to calculate customer lifetime value LTV reliably before scaling campaigns. Enter average order value, typical yearly purchases per customer, and average retention lifespan measured in years. Seeing cumulative revenue per buyer clarifies exactly how much your marketing team can afford to spend winning new accounts without squeezing long-term store margins.',
+      'Software platforms, membership sites, and monthly retainer agencies rely on SaaS Customer Lifetime Value (LTV) before locking in paid marketing budgets. Enter average monthly or per-cycle billing size, yearly billing renewals, and expected subscriber retention in years. Seeing cumulative revenue per subscriber makes it clear how high your Customer Acquisition Cost (CAC) can safely climb while keeping growth profitable.',
     howToUseSteps: [
       'Type average order value inside Average Purchase Value (PKR).',
       'Enter yearly repeat order count into Purchases per Year.',
@@ -584,19 +587,19 @@ export const businessSeoFullMap: Record<string, BusinessCalculatorSeoEntry> = {
     formulaExplanation:
       'Knowing Customer Lifetime Value helps growth teams set maximum ad bids confidently and prioritize retention programs over one-off discounting. Multiplying order size by annual buying cadence and retention duration projects total relationship revenue. Formula: LTV = Average Purchase Value × Purchases per Year × Customer Lifespan.',
     practicalExample:
-      'An account with Average Purchase Value (PKR) = 5,000 buying Purchases per Year = 4 over Customer Lifespan (Years) = 3 generates PKR 20,000 annually and a cumulative LTV of PKR 60,000.',
+      'A cloud software plan priced at Average Purchase Value (PKR) = 3,500 billed Purchases per Year = 12 times across an average Customer Lifespan (Years) = 2 generates PKR 42,000 annually and a cumulative LTV of PKR 84,000.',
     faqs: [
       {
-        q: 'How can subscription businesses estimate average customer lifespan?',
-        a: 'Divide 1 by your annual churn rate—for example, 20% yearly churn equals a 5-year average lifespan.',
+        q: 'How do subscription startups convert monthly churn into Customer Lifespan?',
+        a: 'Divide 1 by your annual churn percentage—for example, losing 25% of subscribers yearly gives a 4-year average lifespan.',
       },
       {
-        q: 'Should gross profit margin be applied to LTV before setting ad bids?',
-        a: 'Yes, multiplying revenue LTV by gross margin ensures ad budgets stay aligned with real profit.',
+        q: 'What LTV-to-CAC target should SaaS teams aim for before scaling ads?',
+        a: 'Healthy subscription companies commonly keep LTV at least three times higher than Customer Acquisition Cost after gross margin adjustment.',
       },
       {
-        q: 'What improves customer lifetime value most reliably?',
-        a: 'Raising repeat order frequency and reducing early cancellations compound revenue without extra ad spend.',
+        q: 'Why does lowering first-quarter cancellations boost subscriber LTV dramatically?',
+        a: 'Keeping subscribers past onboarding extends total monthly renewals, multiplying cumulative revenue without extra ad spend.',
       },
     ],
   },
@@ -788,11 +791,12 @@ export const businessSeoFullMap: Record<string, BusinessCalculatorSeoEntry> = {
   },
 
   'biz-clv': {
-    seoTitle: `Calculate Retail Customer Lifetime Value CLV | ${SITE_NAME}`,
+    seoTitle: `Retail CLV Calculator: Repeat Store Spend | ${SITE_NAME}`,
+    h1: 'Retail & Loyalty Customer Lifetime Value (CLV) Calculator',
     metaDescription:
-      'Discover how to calculate retail customer lifetime value CLV from average checkout size, yearly trips, and shopper retention.',
+      'Measure retail customer lifetime value (CLV) from average basket size, yearly store visits, and shopper loyalty span to budget VIP rewards.',
     introDescription:
-      'Boutiques, clinics, and local franchises design stronger loyalty programs when they calculate retail customer lifetime value CLV across regular returning patrons. Enter average checkout spend, annual store visits, and typical retention lifespan in years to project both yearly spend and cumulative customer value. Investing in repeat buyer retention almost always delivers higher returns than constantly chasing one-time discount shoppers with paid ads.',
+      'Neighborhood boutiques, salons, clinics, and dining spots build stronger loyalty programs when they know each returning patron’s multi-year spending value. Enter average checkout ticket size, typical store visits per year, and average loyalty duration in years. Reviewing annualized spend next to lifetime CLV helps shop owners budget birthday discounts, VIP tiers, and referral rewards wisely.',
     howToUseSteps: [
       'Input typical basket checkout value inside Average Purchase Value (PKR).',
       'Enter yearly shopping trips per customer in Purchases per Year.',
@@ -801,19 +805,19 @@ export const businessSeoFullMap: Record<string, BusinessCalculatorSeoEntry> = {
     formulaExplanation:
       'Retailers and service franchises measure Customer Lifetime Value by first computing each patron’s annualized spending run-rate, then projecting that annual spend across total retained years. Formula: Annual Customer Spend = Average Purchase Value × Purchases per Year; CLV = Annual Customer Spend × Customer Lifespan.',
     practicalExample:
-      'Suppose a loyal clinic or boutique patron spends Average Purchase Value (PKR) = 8,000 across Purchases per Year = 6 for Customer Lifespan (Years) = 4, delivering PKR 48,000 per year and a total CLV of PKR 192,000.',
+      'A salon or specialty store shopper spending Average Purchase Value (PKR) = 6,500 across Purchases per Year = 8 visits over Customer Lifespan (Years) = 5 spends PKR 52,000 per year and reaches a cumulative CLV of PKR 260,000.',
     faqs: [
       {
-        q: 'Why check annual customer spend alongside cumulative CLV?',
-        a: 'Annual spend aligns directly with yearly revenue forecasts, while multi-year CLV guides loyalty incentives.',
+        q: 'How should store owners budget loyalty perks from retail CLV?',
+        a: 'Offering 5% to 10% rewards to patrons with PKR 260,000 CLV protects retention far more cheaply than replacing lost regulars with new ads.',
       },
       {
-        q: 'What boosts retail CLV fastest without raising ad spend?',
-        a: 'Bundling add-on items raises average basket value while membership perks increase yearly visits.',
+        q: 'What raises walk-in retail CLV without discounting prices?',
+        a: 'Suggesting complementary add-on items at checkout lifts basket value while seasonal SMS reminders increase yearly visits.',
       },
       {
-        q: 'Should VIP shoppers be calculated separately from casual buyers?',
-        a: 'Yes, segmenting top repeat customers from seasonal visitors produces far sharper marketing targets.',
+        q: 'Should VIP regulars and one-time holiday shoppers be measured together?',
+        a: 'No—separating frequent repeat members from once-a-year gift shoppers gives clearer retail loyalty benchmarks.',
       },
     ],
   },

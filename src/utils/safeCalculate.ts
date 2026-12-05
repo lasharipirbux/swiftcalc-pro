@@ -9,7 +9,8 @@ export interface SafeCalculationOutput {
   isInvalid: boolean;
 }
 
-const INVALID_OUTPUT_REGEX = /\bNaN\b|\bInfinity\b|-Infinity|\bundefined\b|\bnull\b|Invalid Date/i;
+const INVALID_OUTPUT_REGEX = /NaN|-?Infinity|\bundefined\b|\bnull\b|^Invalid Date$/i;
+const HAS_INVALID_TOKEN_REGEX = /NaN|-?Infinity|\bundefined\b|\bnull\b|^Invalid Date$/;
 
 export function safeCalculate(
   calculator: CalculatorItem,
@@ -24,6 +25,13 @@ export function safeCalculate(
         sanitized[inp.id] = 0;
       } else {
         const num = Number(val);
+        if (!Number.isFinite(num) && !Number.isNaN(num)) {
+          return {
+            result: 'Number too large',
+            secondaryResult: 'Please enter a smaller number within supported limits.',
+            isInvalid: true,
+          };
+        }
         sanitized[inp.id] = Number.isFinite(num) ? num : 0;
       }
     } else if (inp.type === 'select') {
@@ -38,12 +46,20 @@ export function safeCalculate(
     const resultStr =
       output.result === undefined || output.result === null ? '' : String(output.result);
 
-    if (!resultStr.trim() || INVALID_OUTPUT_REGEX.test(resultStr)) {
+    if (
+      !resultStr.trim() ||
+      HAS_INVALID_TOKEN_REGEX.test(resultStr) ||
+      /^Invalid Date$/i.test(resultStr.trim())
+    ) {
+      const cleanNote =
+        output.note && !INVALID_OUTPUT_REGEX.test(output.note) ? output.note : undefined;
+      const cleanFormula =
+        output.formula && !INVALID_OUTPUT_REGEX.test(output.formula) ? output.formula : undefined;
       return {
         result: 'Enter valid values',
-        secondaryResult: 'Please enter valid inputs to compute a result.',
-        note: output.note,
-        formula: output.formula,
+        secondaryResult: 'Please enter valid inputs within supported limits.',
+        note: cleanNote,
+        formula: cleanFormula,
         isInvalid: true,
       };
     }
@@ -54,13 +70,23 @@ export function safeCalculate(
         : undefined;
 
     const cleanSecondary =
-      secondaryStr && !INVALID_OUTPUT_REGEX.test(secondaryStr) ? output.secondaryResult : undefined;
+      secondaryStr && !HAS_INVALID_TOKEN_REGEX.test(secondaryStr)
+        ? output.secondaryResult
+        : undefined;
 
-    const cleanSteps = output.steps?.filter((s) => !INVALID_OUTPUT_REGEX.test(s));
+    const cleanNote =
+      output.note && !HAS_INVALID_TOKEN_REGEX.test(output.note) ? output.note : undefined;
+
+    const cleanFormula =
+      output.formula && !HAS_INVALID_TOKEN_REGEX.test(output.formula) ? output.formula : undefined;
+
+    const cleanSteps = output.steps?.filter((s) => !HAS_INVALID_TOKEN_REGEX.test(s));
 
     return {
       ...output,
       secondaryResult: cleanSecondary,
+      note: cleanNote,
+      formula: cleanFormula,
       steps: cleanSteps,
       isInvalid: false,
     };

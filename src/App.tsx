@@ -346,13 +346,18 @@ export default function App() {
           /* Category View (Lists calculators in the chosen category + Sidebar) */
           <div className="space-y-6">
             <div className="flex items-center justify-between">
-              <button
-                onClick={handleBackToHome}
+              <a
+                href="/"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                  e.preventDefault();
+                  handleBackToHome();
+                }}
                 className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back to Home</span>
-              </button>
+              </a>
             </div>
 
             <div className="flex flex-col lg:flex-row gap-8 items-start">
@@ -536,14 +541,17 @@ export default function App() {
               The calculator or page you requested could not be found. Explore our {allCalculators.length}+ free online calculators or return to the homepage.
             </p>
             <div className="pt-2">
-              <button
-                type="button"
-                onClick={handleBackToHome}
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleBackToHome();
+                }}
                 className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl text-sm transition-colors shadow-sm"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Browse All Calculators</span>
-              </button>
+              </a>
             </div>
           </div>
         ) : (
@@ -675,11 +683,19 @@ export default function App() {
       <footer className="bg-[#0F172A] border-t border-slate-800 pt-12 pb-24 sm:py-12 mt-14 text-center text-xs text-[#94A3B8]">
         <div className="max-w-7xl mx-auto px-4 sm:pr-16 flex flex-col gap-5">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-5">
-            <div className="flex items-center gap-2.5 cursor-pointer group" onClick={handleBackToHome}>
+            <a
+              href="/"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                handleBackToHome();
+              }}
+              className="flex items-center gap-2.5 cursor-pointer group"
+            >
               <BrandLogo className="w-7 h-7" />
               <span className="font-bold text-[#E2E8F0] group-hover:text-emerald-400 transition-colors">{SITE_NAME}</span>
               <span className="text-[#94A3B8]">· {allCalculators.length} Free Online Calculators Portal</span>
-            </div>
+            </a>
 
             <nav aria-label="Footer navigation" className="flex flex-wrap items-center justify-center gap-5 sm:gap-6 font-medium">
               <a

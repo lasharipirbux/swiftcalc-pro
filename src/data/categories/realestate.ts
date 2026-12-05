@@ -726,6 +726,7 @@ export const realestateCategory: Category = {
           const rentInc = (Number(vals.rentGrowth) || 0) / 100;
           const appr = (Number(vals.appreciation) || 0) / 100;
           const stay = Math.max(1, Math.round(Number(vals.stayYears) || 5));
+          if (stay > 200) return { result: 'Enter stay duration up to 200 years' };
 
           const loan = Math.max(0, price - down);
           const emi = r === 0 ? loan / n : (loan * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);

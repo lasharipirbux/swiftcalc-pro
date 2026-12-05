@@ -39,13 +39,18 @@ export const StaticPage: React.FC<StaticPageProps> = ({ page, onBack }) => {
     <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-10 shadow-xl max-w-4xl mx-auto my-6">
       
       {/* Back button */}
-      <button
-        onClick={onBack}
-        className="flex items-center gap-2 text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 mb-6 transition-colors"
+      <a
+        href="/"
+        onClick={(e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          onBack();
+        }}
+        className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 mb-6 transition-colors"
       >
         <ArrowLeft className="w-4 h-4" />
         <span>Back to Home</span>
-      </button>
+      </a>
 
       {page === 'about' && (
         <div className="space-y-6">

@@ -2,7 +2,9 @@ import { SITE_NAME } from '../config/site';
 
 export interface AutomotiveCalculatorSeoEntry {
   seoTitle: string;
+  h1?: string;
   metaDescription: string;
+  introDescription?: string;
   howToUseSteps: string[];
   formulaExplanation: string;
   practicalExample: string;
@@ -358,9 +360,12 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-finance-emi': {
-    seoTitle: `Car Loan & Auto Finance Payment (PKR) | ${SITE_NAME}`,
+    seoTitle: `Bank Auto Finance Payment (1-3 Yr PKR) | ${SITE_NAME}`,
+    h1: 'Bank Auto Finance Monthly Installment Calculator (PKR)',
     metaDescription:
-      'Calculate monthly car loan installments and total PKR payout from principal, markup %, and tenure with our Auto Finance Payment Calculator.',
+      'Estimate monthly bank car lease installments and total PKR payout on 1- to 3-year auto financing plans after your equity down payment.',
+    introDescription:
+      'Showroom buyers arranging bank auto finance for new sedans face strict central-bank tenure caps (often 3 years above 1000cc) and upfront equity requirements. Enter net bank-financed principal after your down payment, quoted KIBOR-plus markup percentage, and 1- to 3-year tenure to preview monthly lease payments before visiting a bank branch.',
     howToUseSteps: [
       'Enter bank-financed principal (vehicle price minus down payment) inside Loan Amount Financed (PKR).',
       'Type annual bank markup percentage into Annual Markup Rate (%).',
@@ -369,19 +374,19 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
     formulaExplanation:
       'Standard amortizing auto finance divides annual markup by 1,200 for monthly rate r and multiplies tenure years by 12 for total months n, keeping every monthly installment equal while interest share declines over time. Formula: EMI = [P × r × (1 + r)^n] / [(1 + r)^n − 1].',
     practicalExample:
-      'Financing Loan Amount Financed (PKR) = 3,000,000 at Annual Markup Rate (%) = 17 over Tenure (Years) = 3 results in PKR 106,958 / month and Total Payments: PKR 3,850,495.',
+      'Financing Loan Amount Financed (PKR) = 2,500,000 on a new sedan at Annual Markup Rate (%) = 16 over Tenure (Years) = 3 results in PKR 87,893 / month and Total Payments: PKR 3,164,133.',
     faqs: [
       {
-        q: 'Does Loan Amount Financed (PKR) mean full car showroom price or net loan?',
-        a: 'Always enter net financed principal after subtracting your 20%–30% cash equity down payment.',
+        q: 'Why are bank auto leases on sedans over 1000cc capped at 3 years in Pakistan?',
+        a: 'State Bank prudential regulations restrict consumer auto financing above 1000cc to shorter 3-year schedules, raising monthly installments.',
       },
       {
-        q: 'Why do Pakistani auto loans cap tenure at 3 to 5 years for cars over 1000cc?',
-        a: 'State Bank prudential regulations limit financing terms (often 3 years above 1000cc, up to 5 years for smaller engines) to curb consumer credit risk.',
+        q: 'Are comprehensive car insurance and GPS tracker charges included in PKR 87,893?',
+        a: 'No—banks add yearly insurance premiums, tracker installation, and processing fees separately onto your lease schedule.',
       },
       {
-        q: 'Are car tracker and comprehensive insurance bundled inside PKR 106,958?',
-        a: 'No—banks add annual insurance premiums and tracker fees separately onto your monthly schedule.',
+        q: 'How do floating KIBOR auto finance rates affect monthly installments?',
+        a: 'Variable-rate bank plans reset markup every 6 or 12 months with 6-month KIBOR shifts, so test +2% in Annual Markup Rate (%) too.',
       },
     ],
   },
@@ -734,9 +739,12 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
   },
 
   'auto-loan-emi': {
-    seoTitle: `Car Financing Monthly EMI (PKR) | ${SITE_NAME}`,
+    seoTitle: `Used Car Loan EMI Schedule (PKR) | ${SITE_NAME}`,
+    h1: 'Used Car & Multi-Year EMI Schedule Calculator (PKR)',
     metaDescription:
-      'Compute monthly car financing EMI and total bank payout in PKR from principal, interest %, and tenure with our Car Loan EMI Calculator.',
+      'Compare 4- and 5-year used car loan monthly EMIs and total interest paid in PKR so you can balance affordable installments against markup cost.',
+    introDescription:
+      'Comparing multi-year car loans for pre-owned hatchbacks or imported kei cars involves balancing monthly budget comfort against cumulative bank interest. Enter your loan amount, annual interest rate, and 4- or 5-year tenure to see total payout alongside monthly EMI, making it easy to verify whether used-car rates justify stretching the loan.',
     howToUseSteps: [
       'Enter net borrowed bank amount in rupees into Loan Amount (PKR).',
       'Type yearly financing rate inside Annual Interest Rate (%).',
@@ -745,19 +753,19 @@ export const automotiveSeoFullMap: Record<string, AutomotiveCalculatorSeoEntry> 
     formulaExplanation:
       'Equal Monthly Installment (EMI) auto-loan math converts annual interest into a monthly decimal rate r = Rate / 1,200 across n = Tenure × 12 months so principal plus reducing-balance interest amortize completely by month n. Formula: EMI = [Loan Amount × r × (1 + r)^n] / [(1 + r)^n − 1].',
     practicalExample:
-      'Taking Loan Amount (PKR) = 4,500,000 at Annual Interest Rate (%) = 18 across Loan Tenure (Years) = 5 produces PKR 114,270 / month and PKR 6,856,225 total payments.',
+      'Borrowing Loan Amount (PKR) = 1,800,000 for a pre-owned hatchback at Annual Interest Rate (%) = 19 across Loan Tenure (Years) = 4 produces PKR 53,820 / month and PKR 2,583,370 total payment over 4 years.',
     faqs: [
       {
-        q: 'How much extra total interest does stretching Loan Tenure (Years) from 3 to 5 add?',
-        a: 'Longer tenures trim the monthly installment slightly while adding substantially more cumulative markup across years 4 and 5.',
+        q: 'Do used-car loans carry higher rates than brand-new dealership finance?',
+        a: 'Many lenders price pre-owned vehicles 1% to 3% higher and require higher minimum equity down payments depending on model year.',
       },
       {
-        q: 'Does Islamic Diminishing Musharakah car finance share similar monthly EMI math?',
-        a: 'Fixed-rate rentals follow almost identical monthly payment curves when rental rate equals the entered Annual Interest Rate (%), though KIBOR-linked plans reset yearly.',
+        q: 'How much extra total payout does stretching from 4 years to 5 years add?',
+        a: 'At 19% interest on PKR 1.8M, adding a fifth year lowers monthly EMI slightly while adding over PKR 218,000 in cumulative interest.',
       },
       {
-        q: 'What happens if Annual Interest Rate (%) is 0% under a zero-markup dealer promo?',
-        a: 'At 0%, the formula simply divides Loan Amount (PKR) evenly by total months with zero financing surcharge.',
+        q: 'Can you settle a multi-year used car loan early to save remaining interest?',
+        a: 'Yes—early payoff clears remaining principal so unbilled future interest stops, though banks often apply a 2%–5% early termination fee.',
       },
     ],
   },

@@ -26,9 +26,12 @@ export const techCategory: Category = {
           if (vals.unit === 'GB') sizeMB *= 1024;
           else if (vals.unit === 'TB') sizeMB *= 1024 * 1024;
           const speedMbps = Number(vals.speed);
-          if (speedMbps <= 0) return { result: 'Speed must be > 0' };
+          if (sizeMB < 0 || speedMbps <= 0) return { result: 'File size must be ≥ 0 and speed > 0' };
           const speedMBs = speedMbps / 8;
           const totalSeconds = sizeMB / speedMBs;
+          if (!Number.isFinite(totalSeconds) || totalSeconds > 1e12) {
+            return { result: 'Values too large to estimate time' };
+          }
           const hrs = Math.floor(totalSeconds / 3600);
           const mins = Math.floor((totalSeconds % 3600) / 60);
           const secs = Math.round(totalSeconds % 60);

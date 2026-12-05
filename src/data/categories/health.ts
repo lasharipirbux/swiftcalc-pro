@@ -146,10 +146,15 @@ export const healthCategory: Category = {
           const h = Number(vals.height);
           const n = Number(vals.neck);
           const w = Number(vals.waist);
+          if (h <= 0 || n <= 0 || w <= 0) {
+            return { result: 'Height, neck, and waist must be > 0' };
+          }
           let bf = 0;
           if (vals.gender === 'male') {
+            if (w - n <= 0) return { result: 'Waist must be larger than neck circumference' };
             bf = 495 / (1.0324 - 0.19077 * Math.log10(w - n) + 0.15456 * Math.log10(h)) - 450;
           } else {
+            if (w + n - 50 <= 0) return { result: 'Enter valid circumference measurements' };
             bf = 495 / (1.29579 - 0.35004 * Math.log10(w + n - 50) + 0.22100 * Math.log10(h)) - 450;
           }
           return {
@@ -533,8 +538,12 @@ export const healthCategory: Category = {
         calculate: (vals) => {
           const d = Number(vals.drinks);
           const hrs = Number(vals.hours);
+          const wt = Number(vals.weightKg);
+          if (wt <= 0 || d < 0 || hrs < 0) {
+            return { result: 'Weight must be > 0 kg and drinks/hours ≥ 0' };
+          }
           const r = vals.gender === 'male' ? 0.68 : 0.55;
-          const bac = ((d * 14) / (Number(vals.weightKg) * 1000 * r)) * 100 - (hrs * 0.015);
+          const bac = ((d * 14) / (wt * 1000 * r)) * 100 - (hrs * 0.015);
           return {
             result: `${Math.max(0, bac).toFixed(3)}% BAC`,
             secondaryResult: `Widmark Formula Estimate | For general educational info only.`,
@@ -576,7 +585,7 @@ export const healthCategory: Category = {
         calculate: (vals) => {
           const dist = Number(vals.distanceKm);
           const mins = Number(vals.timeMins);
-          if (dist <= 0) return { result: 'Distance must be > 0' };
+          if (dist <= 0 || mins <= 0) return { result: 'Distance and time must be > 0' };
           const paceMinPerKm = mins / dist;
           const speedKmh = (dist / (mins / 60));
           const pMin = Math.floor(paceMinPerKm);
@@ -623,6 +632,7 @@ export const healthCategory: Category = {
         calculate: (vals) => {
           const w = Number(vals.weight);
           const h = Number(vals.height);
+          if (w < 0 || h < 0) return { result: 'Weight and height must be 0 or greater' };
           // Mosteller formula: BSA = sqrt(Height(cm) * Weight(kg) / 3600)
           const bsa = Math.sqrt((h * w) / 3600);
           return {

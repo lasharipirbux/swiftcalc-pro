@@ -47,8 +47,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
           Categories ({categories.length})
         </h3>
         <nav className="space-y-1">
-          <button
-            onClick={() => onSelectCategory(null)}
+          <a
+            href="/"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+              e.preventDefault();
+              onSelectCategory(null);
+            }}
             className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
               selectedCategory === null
                 ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
@@ -64,14 +69,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
             }`}>
               {totalCount}
             </span>
-          </button>
+          </a>
 
           {categories.map((cat) => {
             const isSelected = selectedCategory === cat.id;
             return (
-              <button
+              <a
                 key={cat.id}
-                onClick={() => onSelectCategory(cat.id)}
+                href={`/category/${cat.id}`}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                  e.preventDefault();
+                  onSelectCategory(cat.id);
+                }}
                 className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
                   isSelected
                     ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/25'
@@ -89,7 +99,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 }`}>
                   {cat.calculators.length}
                 </span>
-              </button>
+              </a>
             );
           })}
         </nav>

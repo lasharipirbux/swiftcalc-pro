@@ -2,6 +2,7 @@ import { SITE_NAME } from '../config/site';
 
 export interface FinanceCalculatorSeoEntry {
   seoTitle: string;
+  h1?: string;
   metaDescription: string;
   introDescription: string;
   howToUseSteps: string[];
@@ -424,11 +425,12 @@ export const financeSeoFullMap: Record<string, FinanceCalculatorSeoEntry> = {
   },
 
   'profit-margin-calc': {
-    seoTitle: `How to Calculate Gross Profit Margin Percent | ${SITE_NAME}`,
+    seoTitle: `Product & E-Commerce Profit Margin | ${SITE_NAME}`,
+    h1: 'Product & E-Commerce Profit Margin Calculator',
     metaDescription:
-      'Price products accurately—learn how to calculate gross profit margin percent and total gross profit from sales revenue and COGS.',
+      'Check per-SKU e-commerce selling margin and unit profit from retail revenue and wholesale product cost before launching ads or bundles.',
     introDescription:
-      'E-commerce sellers, retail shops, and manufacturers rely on knowing how to calculate gross profit margin percent so prices comfortably cover inventory and operating overhead. Enter your total sales revenue alongside your direct Cost of Goods Sold (COGS). Immediately you get both the raw gross profit earned and the margin percentage out of revenue, making it simple to audit winning products and thin-margin SKUs.',
+      'Online store owners, Daraz and Shopify sellers, and freelancers need quick per-SKU margin checks before setting promotional bundle discounts. Enter your selling revenue and direct landed product cost to see unit gross profit and exact percentage margin on revenue. Verifying SKU margin up front prevents ad commissions, courier returns, and payment gateway fees from silently erasing store profit.',
     howToUseSteps: [
       'Enter total sales income inside the Total Revenue (PKR) field.',
       'Input direct product or service costs in Cost of Goods Sold - COGS (PKR).',
@@ -437,19 +439,19 @@ export const financeSeoFullMap: Record<string, FinanceCalculatorSeoEntry> = {
     formulaExplanation:
       'Gross profit margin measures how many rupees out of every 100 rupees in sales revenue remain after paying direct production or wholesale inventory costs. Formula: Gross Profit = Total Revenue − COGS; Profit Margin (%) = [(Total Revenue − COGS) / Total Revenue] × 100.',
     practicalExample:
-      'Recording Total Revenue (PKR) = 250,000 against Cost of Goods Sold - COGS (PKR) = 160,000 yields Gross Profit: PKR 90,000 and a 36.00% Profit Margin.',
+      'Selling an online product batch bringing Total Revenue (PKR) = 180,000 against landed Cost of Goods Sold - COGS (PKR) = 108,000 generates Gross Profit: PKR 72,000 and a 40.00% Profit Margin.',
     faqs: [
       {
-        q: 'What is the difference between profit margin and markup?',
-        a: 'Profit margin divides profit by selling revenue, whereas markup divides profit by cost—so a 50% markup equals a 33.3% margin.',
+        q: 'How is e-commerce profit margin different from supplier markup?',
+        a: 'Margin divides unit profit by final selling price, while markup divides profit by supplier cost—so a 67% markup equals a 40% margin.',
       },
       {
-        q: 'Which expenses belong inside Cost of Goods Sold (COGS)?',
-        a: 'Include wholesale inventory, raw materials, packaging, and direct production labor, leaving out rent and marketing.',
+        q: 'Should packaging and inbound freight go into SKU COGS?',
+        a: 'Yes—counting product cost, boxes, and customs duty gives an accurate landed SKU cost before marketplace fees.',
       },
       {
-        q: 'What does a negative profit margin mean?',
-        a: 'A negative margin warns that direct unit costs exceed selling revenue, meaning each sale loses money.',
+        q: 'What unit profit margin helps e-commerce ads stay profitable?',
+        a: 'Products above 35% to 50% gross margin usually leave healthy room to absorb courier returns and paid social advertising.',
       },
     ],
   },

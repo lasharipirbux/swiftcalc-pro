@@ -190,6 +190,7 @@ export const engineeringCategory: Category = {
           const v = Number(vals.velocity);
           const rad = (Number(vals.angle) * Math.PI) / 180;
           const g = Number(vals.gravity);
+          if (g <= 0) return { result: 'Gravity must be > 0' };
           const range = (v * v * Math.sin(2 * rad)) / g;
           return {
             result: `${range.toFixed(2)} Meters`,
@@ -483,6 +484,7 @@ export const engineeringCategory: Category = {
         calculate: (vals) => {
           const n1 = Number(vals.n1);
           const n2 = Number(vals.n2);
+          if (n1 <= 0 || n2 <= 0) return { result: 'Refractive indices must be > 0' };
           const rad1 = (Number(vals.theta1) * Math.PI) / 180;
           const sinTheta2 = (n1 * Math.sin(rad1)) / n2;
           if (sinTheta2 > 1 || sinTheta2 < -1) return { result: 'Total Internal Reflection (No refraction)' };
